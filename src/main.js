@@ -1,0 +1,75 @@
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import './styles.css';
+import { renderClassic } from './classic.js';
+import { createLanding } from './landing.js';
+
+const views = {
+  landing: document.querySelector('#landing'),
+  classic: document.querySelector('#classic'),
+  world: document.querySelector('#world'),
+};
+const wipe = document.querySelector('#wipe');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+renderClassic(views.classic);
+const landing = createLanding();
+
+let game = null;
+let gameLoading = null;
+let current = null;
+
+function modeFromHash() {
+  if (location.hash.startsWith('#/monde')) return 'world';
+  if (location.hash.startsWith('#/classique')) return 'classic';
+  return 'landing';
+}
+
+async function enterWorld() {
+  const loader = document.querySelector('#w-loading');
+  if (!game) {
+    loader.hidden = false;
+    gameLoading ??= import('./world/game.js').then((m) => m.createGame({ onExit: () => (location.hash = '#/classique') }));
+    try {
+      game = await gameLoading;
+      window.__game = game;
+    } catch (err) {
+      console.error(err);
+      loader.innerHTML = '<span>Le monde 3D n’a pas pu démarrer sur cet appareil.<br><a href="#/classique">Voir la version classique →</a></span>';
+      return;
+    }
+  }
+  if (current !== 'world') return;
+  game.resume();
+  loader.hidden = true;
+}
+
+function show(mode) {
+  if (mode === current) return;
+  const swap = () => {
+    for (const [k, el] of Object.entries(views)) el.hidden = k !== mode;
+    const prev = current;
+    current = mode;
+    document.body.dataset.mode = mode;
+    if (prev === 'world') game?.pause();
+    if (mode === 'landing') landing.resume();
+    else landing.pause();
+    if (mode === 'world') enterWorld();
+    scrollTo(0, 0);
+  };
+  if (current === null || reduced) return swap();
+  wipe.classList.add('on');
+  setTimeout(() => {
+    swap();
+    requestAnimationFrame(() => setTimeout(() => wipe.classList.remove('on'), 120));
+  }, 480);
+}
+
+addEventListener('hashchange', () => {
+  const h = location.hash;
+  // les ancres internes (#projets…) ne changent pas de mode
+  if (h && !h.startsWith('#/')) return;
+  show(modeFromHash());
+});
+show(modeFromHash());

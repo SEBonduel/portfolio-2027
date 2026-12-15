@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sébastien Demange · Développeur Web Full-Stack</title>
+    <meta name="description" content="Portfolio de Sébastien Demange, développeur web full-stack à Metz. Deux façons de le visiter, l’essentiel en deux minutes, ou un monde 3D à explorer avec un petit robot." />
+    <meta name="theme-color" content="#141829" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="wipe" aria-hidden="true"></div>
+
+    <!-- ============ Accueil ============ -->
+    <section id="landing" class="view">
+      <canvas id="landing-canvas" aria-hidden="true"></canvas>
+      <header class="l-head">
+        <span class="logo">SD<i>.</i></span>
+        <span class="l-year">Portfolio 2027</span>
+      </header>
+      <div class="l-content">
+        <p class="eyebrow"><i class="dot"></i>Basé à Metz</p>
+        <h1><span>Sébastien</span><span>Demange</span></h1>
+        <p class="l-role">Développeur Web Full-Stack.</p>
+        <p class="l-q">Comment voulez-vous visiter&nbsp;?</p>
+        <nav class="l-choices" aria-label="Choix du mode de visite">
+          <a href="#/classique" class="choice" data-mode="classic">
+            <small>01 · 2 minutes</small>
+            <b>L’essentiel</b>
+            <span>Compétences, parcours, projets et CV, sans détour.</span>
+            <em aria-hidden="true">→</em>
+          </a>
+          <a href="#/monde" class="choice alt" data-mode="world">
+            <small>02 · Pour les curieux</small>
+            <b>L’aventure</b>
+            <span>Pilotez un petit robot dans un monde 3D et découvrez tout en jouant.</span>
+            <em aria-hidden="true">→</em>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ Version classique (remplie par classic.js) ============ -->
+    <main id="classic" class="view" hidden></main>
+
+    <!-- ============ Monde 3D ============ -->
+    <section id="world" class="view" hidden>
+      <canvas id="world-canvas" tabindex="0" aria-label="Monde 3D, déplacez le robot avec les flèches ou ZQSD"></canvas>
+
+      <aside class="w-hud">
+        <header><span>Exploration</span><b id="w-percent">0 %</b></header>
+        <ul id="w-quests"></ul>
+      </aside>
+
+      <div class="w-top">
+        <button id="w-mute" class="w-btn" aria-pressed="true" title="Son">♪</button>
+        <button id="w-help" class="w-btn" title="Commandes">?</button>
+        <button id="w-exit" class="w-btn wide">Version classique</button>
+      </div>
+
+      <div id="w-zone" class="w-zone" aria-live="polite"></div>
+      <div id="w-toasts" class="w-toasts" aria-live="polite"></div>
+      <button id="w-prompt" class="w-prompt" hidden></button>
+
+      <div id="w-touch" class="w-touch">
+        <div id="w-stick" class="w-stick"><i></i></div>
+        <div class="w-actions">
+          <button id="w-spin" aria-label="Pirouette">⟳</button>
+          <button id="w-jump" aria-label="Sauter">Saut</button>
+        </div>
+      </div>
+
+      <div id="w-panel" class="w-panel" hidden>
+        <div class="w-card" role="dialog" aria-modal="true">
+          <button class="w-close" aria-label="Fermer">×</button>
+          <div id="w-panel-body"></div>
+        </div>
+      </div>
+
+      <div id="w-intro" class="w-intro">
+        <div class="w-card">
+          <p class="eyebrow">Bienvenue</p>
+          <h2>Voici Bip, votre guide.</h2>
+          <p>Promenez-le d’île en île, chaque zone raconte une partie de mon profil, avec un petit défi à la clé.</p>
+          <ul class="w-keys keys-desktop">
+            <li><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> ou flèches<span>Se déplacer</span></li>
+            <li><kbd>Espace</kbd><span>Sauter (deux fois pour un double saut)</span></li>
+            <li><kbd>E</kbd><span>Interagir</span></li>
+            <li><kbd>F</kbd><span>Pirouette</span></li>
+            <li><kbd>Maj</kbd><span>Courir</span></li>
+            <li>Glisser la souris<span>Tourner la caméra</span></li>
+          </ul>
+          <ul class="w-keys keys-touch">
+            <li>Manette à gauche<span>Se déplacer</span></li>
+            <li>Bouton Saut<span>Sauter (deux fois pour un double saut)</span></li>
+            <li>Glisser sur l’écran<span>Tourner la caméra</span></li>
+          </ul>
+          <button id="w-start" class="btn primary">C’est parti</button>
+        </div>
+      </div>
+
+      <div id="w-loading" class="w-loading"><span>Chargement du monde…</span></div>
+    </section>
+  </body>
+</html>
