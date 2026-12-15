@@ -144,6 +144,7 @@ export function renderClassic(root) {
   const schedule = () => {
     if (!queued && pending.size) { queued = true; requestAnimationFrame(check); }
   };
+  initMarquee(root.querySelector('.c-marquee'));
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   addEventListener('hashchange', () => setTimeout(schedule, 600));
@@ -156,4 +157,76 @@ export function renderClassic(root) {
     e.preventDefault();
     root.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
   });
+}
+
+/* Bandeau des compétences. Défile tout seul, se saisit à la souris ou au doigt, puis reprend sa vitesse. */
+function initMarquee(band) {
+  const track = band.firstElementChild;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let period = 1;
+  let x = 0;
+  let v = 0;
+  let base = 0;
+  let dragging = false;
+  let lastX = 0;
+  let lastT = 0;
+  let prev = 0;
+  let visible = true;
+
+  const measure = () => {
+    period = (track.scrollWidth + parseFloat(getComputedStyle(track).columnGap || 0)) / 2;
+    base = reduced ? 0 : -period / 38;
+    if (!dragging && Math.abs(v) < Math.abs(base)) v = base;
+  };
+  measure();
+  addEventListener('resize', measure);
+  document.fonts?.ready.then(measure);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) measure();
+  }).observe(band);
+
+  band.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    dragging = true;
+    band.classList.add('grabbing');
+    band.setPointerCapture(e.pointerId);
+    lastX = e.clientX;
+    lastT = performance.now();
+    v = 0;
+  });
+  band.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const now = performance.now();
+    const dx = e.clientX - lastX;
+    const dt = Math.max(1, now - lastT) / 1000;
+    x += dx;
+    v = v * 0.6 + (dx / dt) * 0.4;
+    lastX = e.clientX;
+    lastT = now;
+  });
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    band.classList.remove('grabbing');
+    if (performance.now() - lastT > 120) v = 0;
+    v = Math.max(-4000, Math.min(4000, v));
+  };
+  band.addEventListener('pointerup', release);
+  band.addEventListener('pointercancel', release);
+
+  const frame = (now) => {
+    const dt = Math.min(0.05, (now - prev) / 1000 || 0);
+    prev = now;
+    if (visible) {
+      if (!dragging) {
+        v += (base - v) * Math.min(1, dt * 1.8);
+        x += v * dt;
+      }
+      x = ((x % period) - period) % period;
+      track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 }
