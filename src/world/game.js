@@ -512,8 +512,15 @@ export async function createGame({ onExit }) {
 
   // Caméra à la souris / au doigt
   let drag = null;
-  canvas.addEventListener('pointerdown', (e) => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); sfx.unlock(); });
-  canvas.addEventListener('pointermove', (e) => {
+  // Écoute sur la fenêtre, pour que le glissé continue même si la capture du pointeur échoue. Tous les boutons de souris tournent la caméra.
+  canvas.addEventListener('pointerdown', (e) => {
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    sfx.unlock();
+  });
+  canvas.addEventListener('dragstart', (e) => e.preventDefault());
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  addEventListener('pointermove', (e) => {
     if (!drag || drag.id !== e.pointerId) return;
     cam.yaw -= (e.clientX - drag.x) * 0.0055;
     cam.pitch = THREE.MathUtils.clamp(cam.pitch + (e.clientY - drag.y) * 0.004, 0.12, 1.15);
@@ -521,8 +528,9 @@ export async function createGame({ onExit }) {
     drag.y = e.clientY;
   });
   const endDrag = (e) => { if (drag?.id === e.pointerId) drag = null; };
-  canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', endDrag);
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', endDrag);
+  addEventListener('blur', () => (drag = null));
   canvas.addEventListener('wheel', (e) => { cam.dist = THREE.MathUtils.clamp(cam.dist + e.deltaY * 0.01, 6, 18); e.preventDefault(); }, { passive: false });
 
   // Commandes tactiles
