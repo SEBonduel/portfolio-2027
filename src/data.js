@@ -79,8 +79,8 @@ export const projects = [
 ];
 
 export const skillGroups = [
-  { id: 'front', name: 'Front-end', color: '#ff7a59', items: ['HTML', 'CSS', 'JavaScript', 'ReactJS', 'VueJS', 'TailwindCSS', 'Bootstrap', 'SASS', 'Leaflet', 'Three.js'] },
-  { id: 'back', name: 'Back-end', color: '#4fd1c5', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'MongoDB', 'Java', 'C#'] },
+  { id: 'front', name: 'Front-end', color: '#ff7a59', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'ReactJS', 'Next.js', 'VueJS', 'TailwindCSS', 'Bootstrap', 'SASS', 'Leaflet', 'Three.js'] },
+  { id: 'back', name: 'Back-end', color: '#4fd1c5', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'PostgreSQL', 'MongoDB', 'Java', 'C#'] },
   { id: 'mobile', name: 'Mobile', color: '#c084fc', items: ['Flutter', 'WebView'] },
   { id: 'tools', name: 'Outils & méthodes', color: '#ffd23f', items: ['Docker', 'Cloudflare Workers', 'Git', 'GitHub', 'GitLab', 'VS Code', 'Figma', 'WordPress', 'Scrum'] },
 ];
