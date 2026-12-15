@@ -86,7 +86,7 @@ document.querySelector('#cv').innerHTML = `
     <section>
       <h2>Projets</h2>
       <div class="cv-projects">
-        ${online.map((p) => `<div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><p class="cv-stack">${p.stack.map(esc).join(' · ')}</p></div>`).join('')}
+        ${online.map((p) => `<div><h3>${esc(p.name)}</h3><p>${esc(p.short || p.text)}</p><p class="cv-stack">${p.stack.map(esc).join(' · ')}</p></div>`).join('')}
       </div>
     </section>
   </main>`;
