@@ -162,7 +162,6 @@ export function renderClassic(root) {
 /* Bandeau des compétences. Défile tout seul, se saisit à la souris ou au doigt, puis reprend sa vitesse. */
 function initMarquee(band) {
   const track = band.firstElementChild;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let period = 1;
   let x = 0;
   let v = 0;
@@ -175,7 +174,7 @@ function initMarquee(band) {
 
   const measure = () => {
     period = (track.scrollWidth + parseFloat(getComputedStyle(track).columnGap || 0)) / 2;
-    base = reduced ? 0 : -period / 38;
+    base = -period / 38;
     if (!dragging && Math.abs(v) < Math.abs(base)) v = base;
   };
   measure();
@@ -201,7 +200,7 @@ function initMarquee(band) {
     const dx = e.clientX - lastX;
     const dt = Math.max(1, now - lastT) / 1000;
     x += dx;
-    v = v * 0.6 + (dx / dt) * 0.4;
+    v = v * 0.35 + (dx / dt) * 0.65;
     lastX = e.clientX;
     lastT = now;
   });
@@ -210,7 +209,7 @@ function initMarquee(band) {
     dragging = false;
     band.classList.remove('grabbing');
     if (performance.now() - lastT > 120) v = 0;
-    v = Math.max(-4000, Math.min(4000, v));
+    v = Math.max(-7000, Math.min(7000, v * 1.5));
   };
   band.addEventListener('pointerup', release);
   band.addEventListener('pointercancel', release);
@@ -220,7 +219,7 @@ function initMarquee(band) {
     prev = now;
     if (visible) {
       if (!dragging) {
-        v += (base - v) * Math.min(1, dt * 1.8);
+        v += (base - v) * Math.min(1, dt * 0.9);
         x += v * dt;
       }
       x = ((x % period) - period) % period;
