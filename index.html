@@ -6,11 +6,32 @@
     <title>Sébastien Demange · Développeur Web Full-Stack</title>
     <meta name="description" content="Portfolio de Sébastien Demange, développeur web full-stack à Metz. Deux façons de le visiter, l’essentiel en deux minutes, ou un monde 3D à explorer avec un petit robot." />
     <meta name="theme-color" content="#141829" />
+    <link rel="canonical" href="https://sebastiendemange.netlify.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sébastien Demange" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://sebastiendemange.netlify.app/" />
+    <meta property="og:title" content="Sébastien Demange · Développeur Web Full-Stack" />
+    <meta property="og:description" content="Portfolio 2027. L’essentiel en deux minutes, ou un monde 3D à explorer avec un petit robot." />
+    <meta property="og:image" content="https://sebastiendemange.netlify.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sébastien Demange, développeur web full-stack, avec le robot Bip sur son îlot" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sébastien Demange · Développeur Web Full-Stack" />
+    <meta name="twitter:description" content="Portfolio 2027. L’essentiel en deux minutes, ou un monde 3D à explorer avec un petit robot." />
+    <meta name="twitter:image" content="https://sebastiendemange.netlify.app/og.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sébastien Demange","jobTitle":"Développeur Web Full-Stack","url":"https://sebastiendemange.netlify.app/","image":"https://sebastiendemange.netlify.app/profile.jpg","address":{"@type":"PostalAddress","addressLocality":"Metz","addressCountry":"FR"},"sameAs":["https://github.com/SEBonduel","https://www.linkedin.com/in/s%C3%A9bastien-demange-5a4b03243/"]}</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <div id="wipe" aria-hidden="true"></div>
+
+    <!-- Déclaration du formulaire pour Netlify Forms (le vrai formulaire est rendu par classic.js) -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" /><input name="name" /><input name="email" /><textarea name="message"></textarea>
+    </form>
 
     <!-- ============ Accueil ============ -->
     <section id="landing" class="view">
@@ -18,23 +39,24 @@
       <header class="l-head">
         <span class="logo">SD<i>.</i></span>
         <span class="l-year">Portfolio 2027</span>
+        <button id="l-lang" class="btn small c-lang" type="button" aria-label="Passer le site en anglais" data-en-aria="Switch the site to French" data-en="FR">EN</button>
       </header>
       <div class="l-content">
-        <p class="eyebrow"><i class="dot"></i>Basé à Metz</p>
+        <p class="eyebrow" data-en="&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;Based in Metz"><i class="dot"></i>Basé à Metz</p>
         <h1><span>Sébastien</span><span>Demange</span></h1>
-        <p class="l-role">Développeur Web Full-Stack.</p>
-        <p class="l-q">Comment voulez-vous visiter&nbsp;?</p>
-        <nav class="l-choices" aria-label="Choix du mode de visite">
+        <p class="l-role" data-en="Full-Stack Web Developer.">Développeur Web Full-Stack.</p>
+        <p class="l-q" data-en="How would you like to visit?">Comment voulez-vous visiter&nbsp;?</p>
+        <nav class="l-choices" aria-label="Choix du mode de visite" data-en-aria="Choose how to visit">
           <a href="#/classique" class="choice" data-mode="classic">
             <small>01 · 2 minutes</small>
-            <b>L’essentiel</b>
-            <span>Compétences, parcours, projets et CV, sans détour.</span>
+            <b data-en="The essentials">L’essentiel</b>
+            <span data-en="Skills, career path, projects and CV, straight to the point.">Compétences, parcours, projets et CV, sans détour.</span>
             <em aria-hidden="true">→</em>
           </a>
           <a href="#/monde" class="choice alt" data-mode="world">
-            <small>02 · Pour les curieux</small>
-            <b>L’aventure</b>
-            <span>Pilotez un petit robot dans un monde 3D et découvrez tout en jouant.</span>
+            <small data-en="02 · For the curious">02 · Pour les curieux</small>
+            <b data-en="The adventure">L’aventure</b>
+            <span data-en="Steer a little robot through a 3D world and discover everything as you play.">Pilotez un petit robot dans un monde 3D et découvrez tout en jouant.</span>
             <em aria-hidden="true">→</em>
           </a>
         </nav>
@@ -46,17 +68,18 @@
 
     <!-- ============ Monde 3D ============ -->
     <section id="world" class="view" hidden>
-      <canvas id="world-canvas" tabindex="0" aria-label="Monde 3D, déplacez le robot avec les flèches ou ZQSD"></canvas>
+      <canvas id="world-canvas" tabindex="0" aria-label="Monde 3D, déplacez le robot avec les flèches ou ZQSD" data-en-aria="3D world, move the robot with the arrow keys or WASD"></canvas>
 
       <aside class="w-hud">
-        <header><span>Exploration</span><b id="w-percent">0 %</b></header>
+        <header><span data-en="Exploration">Exploration</span><time id="w-time">0:00</time><b id="w-percent">0 %</b></header>
         <ul id="w-quests"></ul>
       </aside>
 
       <div class="w-top">
-        <button id="w-mute" class="w-btn" aria-pressed="true" title="Son">♪</button>
-        <button id="w-help" class="w-btn" title="Commandes">?</button>
-        <button id="w-exit" class="w-btn wide">Version classique</button>
+        <button id="w-mute" class="w-btn" aria-pressed="true" title="Son" data-en-title="Sound">♪</button>
+        <button id="w-help" class="w-btn" title="Commandes" data-en-title="Controls">?</button>
+        <button id="w-lang" class="w-btn" type="button" aria-label="Passer le site en anglais" data-en-aria="Switch the site to French" data-en="FR">EN</button>
+        <button id="w-exit" class="w-btn wide" data-en="Classic version">Version classique</button>
       </div>
 
       <div id="w-zone" class="w-zone" aria-live="polite"></div>
@@ -66,43 +89,44 @@
       <div id="w-touch" class="w-touch">
         <div id="w-stick" class="w-stick"><i></i></div>
         <div class="w-actions">
-          <button id="w-spin" aria-label="Pirouette">⟳</button>
-          <button id="w-jump" aria-label="Sauter">Saut</button>
+          <button id="w-spin" aria-label="Pirouette" data-en-aria="Spin">⟳</button>
+          <button id="w-jump" aria-label="Sauter" data-en-aria="Jump" data-en="Jump">Saut</button>
         </div>
       </div>
 
       <div id="w-panel" class="w-panel" hidden>
         <div class="w-card" role="dialog" aria-modal="true">
-          <button class="w-close" aria-label="Fermer">×</button>
+          <button class="w-close" aria-label="Fermer" data-en-aria="Close">×</button>
           <div id="w-panel-body"></div>
         </div>
       </div>
 
       <div id="w-intro" class="w-intro">
         <div class="w-card">
-          <p class="eyebrow">Bienvenue</p>
-          <h2>Voici Bip, votre guide.</h2>
-          <p>Promenez-le d’île en île, chaque zone raconte une partie de mon profil, avec un petit défi à la clé.</p>
+          <p class="eyebrow" data-en="Welcome">Bienvenue</p>
+          <h2 data-en="Meet Bip, your guide.">Voici Bip, votre guide.</h2>
+          <p data-en="Guide Bip from island to island. Each zone tells part of my story, with a little challenge to win.">Promenez-le d’île en île, chaque zone raconte une partie de mon profil, avec un petit défi à la clé.</p>
           <ul class="w-keys keys-desktop">
-            <li><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> ou flèches<span>Se déplacer</span></li>
-            <li><kbd>Espace</kbd><span>Sauter (deux fois pour un double saut)</span></li>
-            <li><kbd>E</kbd><span>Interagir</span></li>
-            <li><kbd>F</kbd><span>Pirouette</span></li>
-            <li><kbd>Maj</kbd><span>Courir</span></li>
-            <li>Glisser la souris<span>Tourner la caméra</span></li>
+            <li data-en="&lt;kbd&gt;W&lt;/kbd&gt;&lt;kbd&gt;A&lt;/kbd&gt;&lt;kbd&gt;S&lt;/kbd&gt;&lt;kbd&gt;D&lt;/kbd&gt; or arrows&lt;span&gt;Move&lt;/span&gt;"><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> ou flèches<span>Se déplacer</span></li>
+            <li data-en="&lt;kbd&gt;Space&lt;/kbd&gt;&lt;span&gt;Jump (twice for a double jump)&lt;/span&gt;"><kbd>Espace</kbd><span>Sauter (deux fois pour un double saut)</span></li>
+            <li data-en="&lt;kbd&gt;E&lt;/kbd&gt;&lt;span&gt;Interact&lt;/span&gt;"><kbd>E</kbd><span>Interagir</span></li>
+            <li data-en="&lt;kbd&gt;F&lt;/kbd&gt;&lt;span&gt;Spin&lt;/span&gt;"><kbd>F</kbd><span>Pirouette</span></li>
+            <li data-en="&lt;kbd&gt;Shift&lt;/kbd&gt;&lt;span&gt;Run&lt;/span&gt;"><kbd>Maj</kbd><span>Courir</span></li>
+            <li data-en="Drag the mouse&lt;span&gt;Rotate the camera&lt;/span&gt;">Glisser la souris<span>Tourner la caméra</span></li>
           </ul>
           <ul class="w-keys keys-touch">
-            <li>Manette à gauche<span>Se déplacer</span></li>
-            <li>Bouton Saut<span>Sauter (deux fois pour un double saut)</span></li>
-            <li>Bouton rond à côté du Saut<span>Pirouette</span></li>
-            <li>Toucher la bulle qui s’affiche<span>Interagir</span></li>
-            <li>Glisser sur l’écran<span>Tourner la caméra</span></li>
+            <li data-en="Joystick on the left&lt;span&gt;Move&lt;/span&gt;">Manette à gauche<span>Se déplacer</span></li>
+            <li data-en="Jump button&lt;span&gt;Jump (twice for a double jump)&lt;/span&gt;">Bouton Saut<span>Sauter (deux fois pour un double saut)</span></li>
+            <li data-en="Round button next to Jump&lt;span&gt;Spin&lt;/span&gt;">Bouton rond à côté du Saut<span>Pirouette</span></li>
+            <li data-en="Tap the bubble that pops up&lt;span&gt;Interact&lt;/span&gt;">Toucher la bulle qui s’affiche<span>Interagir</span></li>
+            <li data-en="Drag across the screen&lt;span&gt;Rotate the camera&lt;/span&gt;">Glisser sur l’écran<span>Tourner la caméra</span></li>
           </ul>
-          <button id="w-start" class="btn primary">C’est parti</button>
+          <div id="w-save" class="w-save" hidden></div>
+          <button id="w-start" class="btn primary" data-en="Let’s go">C’est parti</button>
         </div>
       </div>
 
-      <div id="w-loading" class="w-loading"><span>Chargement du monde…</span></div>
+      <div id="w-loading" class="w-loading"><span data-en="Loading the world…">Chargement du monde…</span></div>
     </section>
   </body>
 </html>

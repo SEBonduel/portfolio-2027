@@ -4,13 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CV · Sébastien Demange · Développeur Web Full-Stack</title>
+    <meta name="description" content="CV de Sébastien Demange, développeur web full-stack basé à Metz." />
+    <meta property="og:title" content="CV · Sébastien Demange" />
+    <meta property="og:description" content="Développeur web full-stack basé à Metz." />
+    <meta property="og:image" content="https://sebastiendemange.netlify.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/cv.js"></script>
   </head>
   <body>
     <div class="cv-bar">
       <a href="/">← Portfolio</a>
-      <button id="cv-print">Télécharger en PDF</button>
+      <span class="cv-bar-actions">
+        <button id="cv-lang" class="cv-lang" type="button" aria-label="Passer le site en anglais" data-en-aria="Switch the site to French" data-en="FR">EN</button>
+        <button id="cv-print" data-en="Download as PDF">Télécharger en PDF</button>
+      </span>
     </div>
     <article id="cv" class="cv"></article>
   </body>

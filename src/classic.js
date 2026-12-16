@@ -1,5 +1,6 @@
 import { profile, experiences, otherJobs, education, projects, skillGroups, extras } from './data.js';
 import { coverUrl } from './covers.js';
+import { t, lang, setLang } from './i18n.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -9,13 +10,14 @@ export function renderClassic(root) {
 
   root.innerHTML = `
   <nav class="c-nav">
-    <a class="logo" href="#/" aria-label="Retour à l’accueil">SD<i>.</i></a>
+    <a class="logo" href="#/" aria-label="${t('Retour à l’accueil', 'Back to home')}">SD<i>.</i></a>
     <div class="c-nav-links">
-      <a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
+      <a href="#parcours">${t('Parcours', 'Experience')}</a><a href="#projets">${t('Projets', 'Projects')}</a><a href="#competences">${t('Compétences', 'Skills')}</a><a href="#contact">Contact</a>
     </div>
     <div class="c-nav-cta">
       <a class="btn small" href="/cv.html" target="_blank">CV</a>
-      <a class="btn small primary" href="#/monde">Mode aventure <span aria-hidden="true">▸</span></a>
+      <button class="btn small c-lang" type="button" aria-label="${t('Passer le site en anglais', 'Switch the site to French')}">${lang === 'fr' ? 'EN' : 'FR'}</button>
+      <a class="btn small primary" href="#/monde">${t('Mode aventure', 'Adventure mode')} <span aria-hidden="true">▸</span></a>
     </div>
   </nav>
 
@@ -23,14 +25,14 @@ export function renderClassic(root) {
     <div class="c-hero-text">
       <p class="eyebrow reveal"><i class="dot"></i>${esc(profile.status)}</p>
       <h1 class="reveal"><span>${esc(profile.first)}</span><span>${esc(profile.last)}<i>.</i></span></h1>
-      <p class="c-role reveal">${esc(profile.title)}. Je conçois des applications web de bout en bout, du premier croquis à la mise en ligne.</p>
+      <p class="c-role reveal">${esc(profile.title)}. ${t('Je conçois des applications web de bout en bout, du premier croquis à la mise en ligne.', 'I build web applications end to end, from the first sketch to going live.')}</p>
       <div class="c-cta reveal">
-        <a class="btn primary" href="#contact">Me contacter</a>
-        <a class="btn" href="/cv.html" target="_blank">Voir le CV ↗</a>
+        <a class="btn primary" href="#contact">${t('Me contacter', 'Contact me')}</a>
+        <a class="btn" href="/cv.html" target="_blank">${t('Voir le CV ↗', 'View CV ↗')}</a>
       </div>
     </div>
     <figure class="c-photo reveal">
-      <img src="/profile.jpg" alt="Portrait de Sébastien Demange" width="400" height="400" />
+      <img src="/profile.jpg" alt="${t('Portrait de Sébastien Demange', 'Portrait of Sébastien Demange')}" width="400" height="400" />
       <figcaption>${esc(profile.location)}</figcaption>
     </figure>
   </header>
@@ -38,7 +40,7 @@ export function renderClassic(root) {
   <div class="c-marquee" aria-hidden="true"><div>${marquee}<i>✦</i></div></div>
 
   <section class="c-section c-about" id="a-propos">
-    <h2 class="c-label reveal">À propos</h2>
+    <h2 class="c-label reveal">${t('À propos', 'About')}</h2>
     <div>
       <p class="c-big reveal">${esc(profile.about[0])}</p>
       <div class="c-cols reveal">${profile.about.slice(1).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
@@ -49,19 +51,19 @@ export function renderClassic(root) {
   </section>
 
   <section class="c-section" id="parcours">
-    <h2 class="c-label reveal">Expérience</h2>
+    <h2 class="c-label reveal">${t('Expérience', 'Experience')}</h2>
     <ol class="c-rows">
       ${experiences
         .map(
           (e) => `<li class="reveal">
           <span class="c-when">${esc(e.period)}</span>
           <div><h3>${esc(e.role)}</h3><p class="c-where">${[e.company, e.type, e.place].filter(Boolean).map(esc).join(' · ')}</p><p>${esc(e.text)}</p>
-          ${e.tags ? `<ul class="chips">${e.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div></li>`,
+          ${e.tags ? `<ul class="chips">${e.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>` : ''}</div></li>`,
         )
         .join('')}
     </ol>
     <details class="c-more reveal">
-      <summary>Avant le développement, ${otherJobs.length} autres expériences</summary>
+      <summary>${t(`Avant le développement, ${otherJobs.length} autres expériences`, `Before development, ${otherJobs.length} other jobs`)}</summary>
       <ol class="c-rows compact">
         ${otherJobs.map((e) => `<li><span class="c-when">${esc(e.period)}</span><div><h3>${esc(e.role)}</h3><p class="c-where">${esc(e.company)}</p>${e.text ? `<p>${esc(e.text)}</p>` : ''}</div></li>`).join('')}
       </ol>
@@ -69,20 +71,20 @@ export function renderClassic(root) {
   </section>
 
   <section class="c-section" id="formation">
-    <h2 class="c-label reveal">Formation</h2>
+    <h2 class="c-label reveal">${t('Formation', 'Education')}</h2>
     <ol class="c-rows">
       ${education.map((e) => `<li class="reveal"><span class="c-when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><p class="c-where">${esc(e.school)}</p>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div></li>`).join('')}
     </ol>
   </section>
 
   <section class="c-section c-projects" id="projets">
-    <h2 class="c-label reveal">Projets</h2>
+    <h2 class="c-label reveal">${t('Projets', 'Projects')}</h2>
     <div class="c-grid">
       ${projects
         .map(
           (p) => `<${p.offline ? 'div' : `a href="${p.url}" target="_blank" rel="noopener"`} class="c-card reveal">
           <div class="c-cover"><img data-cover="${p.id}" alt="" /></div>
-          <div class="c-card-body"><h3>${esc(p.name)} <span>${p.offline ? 'hors ligne' : '↗'}</span></h3><p>${esc(p.text)}</p>
+          <div class="c-card-body"><h3>${esc(p.name)} <span>${p.offline ? t('hors ligne', 'offline') : '↗'}</span></h3><p>${esc(p.text)}</p>
           <ul class="chips">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
         </${p.offline ? 'div' : 'a'}>`,
         )
@@ -92,31 +94,44 @@ export function renderClassic(root) {
 
   <section class="c-dark" id="competences">
     <div class="c-section">
-      <h2 class="c-label reveal">Compétences</h2>
+      <h2 class="c-label reveal">${t('Compétences', 'Skills')}</h2>
       <div class="c-skills">
         ${skillGroups.map((g) => `<div class="reveal" style="--c:${g.color}"><h3>${esc(g.name)}</h3><ul>${g.items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}
       </div>
       <div class="c-extras">
-        <div class="reveal"><h3>Langues</h3><ul>${extras.languages.map((l) => `<li>${esc(l.name)} <span>${esc(l.level)}</span></li>`).join('')}</ul></div>
-        <div class="reveal"><h3>Savoir-être</h3><ul>${extras.soft.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
-        <div class="reveal"><h3>Mobilité</h3><ul><li>${esc(extras.mobility)}</li><li>Disponible pour des déplacements</li></ul></div>
+        <div class="reveal"><h3>${t('Langues', 'Languages')}</h3><ul>${extras.languages.map((l) => `<li>${esc(l.name)} <span>${esc(l.level)}</span></li>`).join('')}</ul></div>
+        <div class="reveal"><h3>${t('Savoir-être', 'Soft skills')}</h3><ul>${extras.soft.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+        <div class="reveal"><h3>${t('Mobilité', 'Mobility')}</h3><ul><li>${esc(extras.mobility)}</li><li>${t('Disponible pour des déplacements', 'Happy to travel for work')}</li></ul></div>
       </div>
     </div>
   </section>
 
   <section class="c-section c-contact" id="contact">
     <p class="eyebrow reveal">Contact</p>
-    <h2 class="reveal">On en discute&nbsp;?</h2>
+    <h2 class="reveal">${t('On en discute&nbsp;?', 'Shall we talk?')}</h2>
     <a class="c-mail reveal" href="mailto:${profile.email}">${esc(profile.email)}</a>
+    <form class="c-form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="c-hp"><label>${t('Ne pas remplir', 'Leave empty')} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="c-form-row">
+        <label><span>${t('Votre nom', 'Your name')}</span><input name="name" type="text" autocomplete="name" required maxlength="80" /></label>
+        <label><span>${t('Votre e-mail', 'Your email')}</span><input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
+      </div>
+      <label><span>${t('Votre message', 'Your message')}</span><textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+      <div class="c-form-foot">
+        <button class="btn primary" type="submit">${t('Envoyer le message', 'Send message')}</button>
+        <p class="c-form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
     <div class="c-cta reveal">
       <a class="btn" href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="${profile.github}" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="/cv.html" target="_blank">CV ↗</a>
-      <a class="btn primary" href="#/monde">Essayer le mode aventure ▸</a>
+      <a class="btn primary" href="#/monde">${t('Essayer le mode aventure ▸', 'Try adventure mode ▸')}</a>
     </div>
   </section>
 
-  <footer class="c-footer"><span>Portfolio 2027 · ${esc(profile.name)}</span><span>Conçu et développé à Metz</span></footer>`;
+  <footer class="c-footer"><span>Portfolio 2027 · ${esc(profile.name)}</span><span>${t('Conçu et développé à Metz', 'Designed and built in Metz')}</span></footer>`;
 
   // Affiches des projets (générées une fois les polices prêtes)
   document.fonts.ready.then(() => {
@@ -144,7 +159,9 @@ export function renderClassic(root) {
   const schedule = () => {
     if (!queued && pending.size) { queued = true; requestAnimationFrame(check); }
   };
+  root.querySelector('.c-lang').addEventListener('click', () => setLang(lang === 'fr' ? 'en' : 'fr'));
   initMarquee(root.querySelector('.c-marquee'));
+  initContactForm(root.querySelector('.c-form'));
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   addEventListener('hashchange', () => setTimeout(schedule, 600));
@@ -228,4 +245,37 @@ function initMarquee(band) {
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+}
+
+/* Formulaire de contact, envoyé à Netlify Forms sans quitter la page. */
+function initContactForm(form) {
+  const status = form.querySelector('.c-form-status');
+  const button = form.querySelector('button');
+  const say = (text, kind) => {
+    status.textContent = text;
+    status.dataset.kind = kind;
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      say(t('Merci de remplir les trois champs avec un e-mail valide.', 'Please fill in all three fields with a valid email.'), 'error');
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
+    button.disabled = true;
+    say(t('Envoi en cours…', 'Sending…'), 'pending');
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      say(t('Message envoyé, merci. Je vous réponds rapidement.', 'Message sent, thank you. I will get back to you shortly.'), 'ok');
+    } catch {
+      say(t('L’envoi a échoué. Écrivez-moi directement par e-mail, l’adresse est juste au-dessus.', 'Sending failed. Please email me directly, the address is just above.'), 'error');
+    }
+    button.disabled = false;
+  });
 }

@@ -3,6 +3,10 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './cv.css';
 import { profile, experiences, otherJobs, education, projects, skillGroups, extras } from './data.js';
+import { t, lang, setLang, applyStaticI18n } from './i18n.js';
+
+applyStaticI18n();
+if (lang === 'en') document.title = 'CV · Sébastien Demange · Full-Stack Web Developer';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const short = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -21,7 +25,7 @@ const online = projects.filter((p) => !p.offline && !p.id.startsWith('portfolio'
 
 document.querySelector('#cv').innerHTML = `
   <aside class="cv-side">
-    <div class="cv-photo"><img src="/profile.jpg" alt="Portrait de Sébastien Demange" /></div>
+    <div class="cv-photo"><img src="/profile.jpg" alt="${t('Portrait de Sébastien Demange', 'Portrait of Sébastien Demange')}" /></div>
 
     <section>
       <h2>Contact</h2>
@@ -35,22 +39,22 @@ document.querySelector('#cv').innerHTML = `
     </section>
 
     <section>
-      <h2>Compétences</h2>
+      <h2>${t('Compétences', 'Skills')}</h2>
       ${skillGroups.map((g) => `<h3 style="--c:${g.color}">${esc(g.name)}</h3><ul class="cv-tags">${g.items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`).join('')}
     </section>
 
     <section>
-      <h2>Langues</h2>
+      <h2>${t('Langues', 'Languages')}</h2>
       <ul class="cv-list">${extras.languages.map((l) => `<li>${esc(l.name)}<span>${esc(l.level)}</span></li>`).join('')}</ul>
     </section>
 
     <section>
-      <h2>Atouts</h2>
+      <h2>${t('Atouts', 'Strengths')}</h2>
       <p>${extras.soft.map(esc).join(' · ')}</p>
     </section>
 
     <section>
-      <h2>Centres d’intérêt</h2>
+      <h2>${t('Centres d’intérêt', 'Interests')}</h2>
       <p>${extras.hobbies.map(esc).join(' · ')}</p>
       <p class="cv-small">${esc(extras.mobility)}</p>
     </section>
@@ -58,15 +62,15 @@ document.querySelector('#cv').innerHTML = `
 
   <main class="cv-main">
     <header>
-      <a class="cv-qr" href="${profile.site}"><img src="/qr-site.svg" alt="QR code vers le portfolio en ligne" /><span>Mon portfolio</span></a>
+      <a class="cv-qr" href="${profile.site}"><img src="/qr-site.svg" alt="${t('QR code vers le portfolio en ligne', 'QR code to the online portfolio')}" /><span>${t('Mon portfolio', 'My portfolio')}</span></a>
       <p class="cv-eyebrow">${esc(profile.status)}</p>
       <h1>${esc(profile.first)}<br />${esc(profile.last)}<i>.</i></h1>
       <p class="cv-title">${esc(profile.title)}</p>
-      <p class="cv-intro">Développeur full-stack passionné, je conçois des applications web de bout en bout. Curieux et touche-à-tout, je démonte, je teste et je ne lâche un bug qu’une fois résolu.</p>
+      <p class="cv-intro">${t('Développeur full-stack passionné, je conçois des applications web de bout en bout. Curieux et touche-à-tout, je démonte, je teste et je ne lâche un bug qu’une fois résolu.', 'A passionate full-stack developer, I build web applications end to end. Curious and hands-on, I take things apart, I test, and I only let go of a bug once it’s fixed.')}</p>
     </header>
 
     <section>
-      <h2>Expérience</h2>
+      <h2>${t('Expérience', 'Experience')}</h2>
       ${experiences
         .map(
           (e) => `<div class="cv-item"><div class="cv-when">${esc(e.period)}</div><div>
@@ -79,16 +83,23 @@ document.querySelector('#cv').innerHTML = `
     </section>
 
     <section>
-      <h2>Formation</h2>
+      <h2>${t('Formation', 'Education')}</h2>
       ${education.map((e) => `<div class="cv-item tight"><div class="cv-when">${esc(e.period)}</div><div><h3>${esc(e.title)} <span>${esc(e.school)}</span></h3>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div></div>`).join('')}
     </section>
 
     <section>
-      <h2>Projets</h2>
+      <h2>${t('Projets', 'Projects')}</h2>
       <div class="cv-projects">
         ${online.map((p) => `<div><h3>${esc(p.name)}</h3><p>${esc(p.short || p.text)}</p><p class="cv-stack">${p.stack.map(esc).join(' · ')}</p></div>`).join('')}
       </div>
     </section>
   </main>`;
 
-document.querySelector('#cv-print').addEventListener('click', () => print());
+// Le bouton télécharge le PDF déjà généré (public/cv-sebastien-demange*.pdf, à régénérer après toute modification du CV).
+document.querySelector('#cv-print').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = lang === 'en' ? '/cv-sebastien-demange-en.pdf' : '/cv-sebastien-demange.pdf';
+  a.download = '';
+  a.click();
+});
+document.querySelector('#cv-lang').addEventListener('click', () => setLang(lang === 'fr' ? 'en' : 'fr'));

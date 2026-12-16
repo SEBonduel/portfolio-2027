@@ -8,6 +8,9 @@ import { buildLevel, ZONES, labels } from './level.js';
 import { sfx, toggleMute, isMuted } from './audio.js';
 import { coverUrl } from '../covers.js';
 import { profile, projects, milestones, bugNames, skillGroups } from '../data.js';
+import { t, lang, setLang } from '../i18n.js';
+import { startChallenge } from './challenges.js';
+import { drawBadge } from './badge.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -174,7 +177,7 @@ export async function createGame({ onExit }) {
     return { name, g, tx: g.position.x, tz: g.position.z, wait: Math.random() * 2, dead: 0, phase: i };
   });
 
-  function updateBugs(dt, t) {
+  function updateBugs(dt, now) {
     const Zp = ZONES.projects;
     for (const b of bugs) {
       if (b.dead > 0) {
@@ -211,7 +214,7 @@ export async function createGame({ onExit }) {
         p.x += (dx / d) * speed * dt;
         p.z += (dz / d) * speed * dt;
         b.g.rotation.y = Math.atan2(dx, dz);
-        p.y = Math.abs(Math.sin(t * 9 + b.phase)) * 0.16;
+        p.y = Math.abs(Math.sin(now * 9 + b.phase)) * 0.16;
       } else p.y = 0;
 
       // collision avec le joueur
@@ -222,22 +225,23 @@ export async function createGame({ onExit }) {
         if (stomp) { player.vel.y = 8.5; player.jumps = 1; }
         sfx.squash();
         burst(p.x, 0.5, p.z, [0xd6336c, 0xffd23f, 0xffffff], 26, 5, 4);
-        progress.bugs.add(b.name);
-        toast(`<b>Bug résolu</b><span>« ${esc(b.name)} »</span>`, 'bug');
+        progress.bugs.add(bugs.indexOf(b));
+        toast(`<b>${t('Bug résolu', 'Bug fixed')}</b><span>${t(`« ${esc(b.name)} »`, `“${esc(b.name)}”`)}</span>`, 'bug');
         refreshHud();
       }
     }
   }
 
   /* ---------- Interface ---------- */
-  const progress = { skills: new Set(), projects: new Set(), bugs: new Set(), steps: new Set(), melody: false, finale: false };
+  const progress = { skills: new Set(), projects: new Set(), bugs: new Set(), steps: new Set(), challenges: new Set(), melody: false, finale: false, time: 0 };
   const totalSkills = skillGroups.reduce((n, g) => n + g.items.length, 0);
   const questDefs = [
-    ['Compétences', () => progress.skills.size, totalSkills],
-    ['Projets visités', () => progress.projects.size, projects.length],
-    ['Bugs résolus', () => progress.bugs.size, bugNames.length],
-    ['Étapes du parcours', () => progress.steps.size, milestones.length],
-    ['Mélodie retrouvée', () => (progress.melody ? 1 : 0), 1],
+    [t('Compétences', 'Skills'), () => progress.skills.size, totalSkills],
+    [t('Projets visités', 'Projects visited'), () => progress.projects.size, projects.length],
+    [t('Défis relevés', 'Challenges won'), () => progress.challenges.size, projects.length],
+    [t('Bugs résolus', 'Bugs fixed'), () => progress.bugs.size, bugNames.length],
+    [t('Étapes du parcours', 'Career steps'), () => progress.steps.size, milestones.length],
+    [t('Mélodie retrouvée', 'Melody recovered'), () => (progress.melody ? 1 : 0), 1],
   ];
   const questEl = $('#w-quests');
   function refreshHud() {
@@ -251,11 +255,87 @@ export async function createGame({ onExit }) {
         return `<li class="${v >= max ? 'done' : ''}"><span>${label}</span><b>${v}/${max}</b><i style="--p:${v / max}"></i></li>`;
       })
       .join('');
-    $('#w-percent').textContent = `${Math.round((done / total) * 100)} %`;
+    $('#w-percent').textContent = `${Math.round((done / total) * 100)}${t(' %', '%')}`;
+    save();
     if (done === total && !progress.finale) {
       progress.finale = true;
+      progress.finalTime = progress.time;
+      let best = null;
+      try { best = Number(localStorage.getItem(BEST_KEY)) || null; } catch {}
+      if (!best || progress.time < best) { try { localStorage.setItem(BEST_KEY, String(Math.round(progress.time))); } catch {} }
+      save();
       setTimeout(finale, 900);
     }
+  }
+
+  /* ---------- Sauvegarde et chrono ---------- */
+  const SAVE_KEY = 'bip-save-v1';
+  const BEST_KEY = 'bip-best-v1';
+  let restoring = false;
+  function save() {
+    if (restoring) return;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        skills: [...progress.skills],
+        projects: [...progress.projects].map((i) => projects[i].id),
+        challenges: [...progress.challenges].map((i) => projects[i].id),
+        bugs: [...progress.bugs],
+        steps: [...progress.steps],
+        melody: progress.melody,
+        finale: progress.finale,
+        finalTime: progress.finalTime ?? null,
+        time: Math.round(progress.time),
+      }));
+    } catch {}
+  }
+  const fmtTime = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+  const bestTime = () => { try { return Number(localStorage.getItem(BEST_KEY)) || null; } catch { return null; } };
+  const timeEl = $('#w-time');
+  let shownSec = -1;
+  let saveT = 0;
+  function updateClock(dt) {
+    if (!progress.finale && !panelOpen && $('#w-intro').hidden) progress.time += dt;
+    const sec = Math.floor(progress.finale ? progress.finalTime ?? progress.time : progress.time);
+    if (sec !== shownSec) { shownSec = sec; timeEl.textContent = fmtTime(sec); }
+    if ((saveT += dt) > 5) { saveT = 0; save(); }
+  }
+  function markStep(i, silent) {
+    const m = marks[i];
+    if (m.done) return;
+    m.done = true;
+    m.flag.material = m.flag.material.clone();
+    m.flag.material.color.set(0xff6b4a);
+    m.ring.material.emissiveIntensity = 2;
+    m.ring.material.color.set(0xff6b4a);
+    progress.steps.add(i);
+    if (silent) return;
+    sfx.collect(i);
+    burst(m.x, 1, m.z - 1.5, [0xff6b4a, 0xffd23f], 24, 4, 5);
+    const ms = milestones[i];
+    toast(`<small>${esc(ms.year)}</small><b>${esc(ms.title)}</b><span>${esc(ms.text)}</span>`, 'step', 6500);
+    refreshHud();
+  }
+  function restore() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch {}
+    if (!d) return false;
+    restoring = true;
+    const idx = (id) => projects.findIndex((p) => p.id === id);
+    for (const c of chips) if (d.skills?.includes(c.name)) { c.collected = true; c.group3d.visible = false; progress.skills.add(c.name); }
+    for (const id of d.projects ?? []) if (idx(id) >= 0) progress.projects.add(idx(id));
+    for (const id of d.challenges ?? []) if (idx(id) >= 0) progress.challenges.add(idx(id));
+    for (const i of d.bugs ?? []) if (bugs[i]) { bugs[i].dead = 1; bugs[i].g.visible = false; progress.bugs.add(i); }
+    for (const i of d.steps ?? []) if (marks[i]) markStep(i, true);
+    progress.melody = !!d.melody;
+    progress.finale = !!d.finale;
+    progress.finalTime = d.finalTime ?? null;
+    progress.time = Number(d.time) || 0;
+    restoring = false;
+    return progress.time > 0;
+  }
+  function resetSave() {
+    try { localStorage.removeItem(SAVE_KEY); } catch {}
+    location.reload();
   }
 
   const toastsEl = $('#w-toasts');
@@ -287,14 +367,36 @@ export async function createGame({ onExit }) {
     setTimeout(() => { if (!panelOpen) panel.hidden = true; }, 250);
     canvas.focus({ preventScroll: true });
   }
-  panel.addEventListener('click', (e) => { if (e.target === panel || e.target.closest('.w-close')) closePanel(); });
+  panel.addEventListener('click', (e) => {
+    if (e.target === panel || e.target.closest('.w-close')) return closePanel();
+    const ch = e.target.closest('[data-challenge]');
+    if (ch) return openChallenge(Number(ch.dataset.challenge));
+    if (e.target.closest('[data-badge-share]')) return shareBadge(e.target.closest('[data-badge-share]'));
+  });
+  function openChallenge(i) {
+    const box = document.createElement('div');
+    box.className = 'ch-box';
+    panelBody.replaceChildren(box);
+    startChallenge(box, i, {
+      onTry: () => sfx.error(),
+      onWin: () => {
+        progress.challenges.add(i);
+        sfx.win();
+        player.happy = 2.5;
+        burst(player.pos.x, player.pos.y + 2, player.pos.z, [0xff6b4a, 0xffd23f, 0x4fd1c5], 40, 6, 6);
+        toast(`<b>${t('Défi réussi', 'Challenge won')}</b><span>${esc(projects[i].name)}</span>`, 'step');
+        refreshHud();
+        setTimeout(() => { if (panelOpen && box.isConnected) closePanel(); }, 1100);
+      },
+    });
+  }
 
   const links = `
     <div class="w-links">
-      <a class="btn primary" href="mailto:${profile.email}">Écrire un e-mail</a>
+      <a class="btn primary" href="mailto:${profile.email}">${t('Écrire un e-mail', 'Send an email')}</a>
       <a class="btn" href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="${profile.github}" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="/cv.html" target="_blank">Voir le CV ↗</a>
+      <a class="btn" href="/cv.html" target="_blank">${t('Voir le CV ↗', 'View CV ↗')}</a>
     </div>`;
   const panels = {
     about: () => `
@@ -302,30 +404,54 @@ export async function createGame({ onExit }) {
       <div><p class="eyebrow">${esc(profile.status)}</p><h2>${esc(profile.name)}</h2><p class="lead">${esc(profile.title)} · ${esc(profile.location)}</p></div></div>
       ${profile.about.map((p) => `<p>${esc(p)}</p>`).join('')}${links}`,
     contact: () => `
-      <p class="eyebrow">Contact</p><h2>On en discute ?</h2>
-      <p>Une question, une opportunité ou juste envie de parler guitare, je réponds volontiers.</p>
+      <p class="eyebrow">Contact</p><h2>${t('On en discute ?', 'Shall we talk?')}</h2>
+      <p>${t('Une question, une opportunité ou juste envie de parler guitare, je réponds volontiers.', 'A question, an opportunity or just fancy a chat about guitars, I’m always happy to reply.')}</p>
       <p class="w-mail">${esc(profile.email)}</p>${links}`,
     project: (i) => {
       const p = projects[i];
       return `
       <img class="w-shot" src="${coverUrl(p)}" alt="">
-      <p class="eyebrow">Projet · ${esc(p.year)}</p><h2>${esc(p.name)}</h2><p>${esc(p.text)}</p>
+      <p class="eyebrow">${t('Projet', 'Project')} · ${esc(p.year)}</p><h2>${esc(p.name)}</h2><p>${esc(p.text)}</p>
       <ul class="chips">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-      <div class="w-links">${p.offline ? '<span class="btn off">Site hors ligne pour le moment</span>' : `<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">${esc(p.linkLabel ?? 'Ouvrir le site')} ↗</a>`}</div>`;
+      <div class="w-links">${p.offline ? `<span class="btn off">${t('Site hors ligne pour le moment', 'Site offline for now')}</span>` : `<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">${esc(p.linkLabel ?? t('Ouvrir le site', 'Open the site'))} ↗</a>`}
+      ${progress.challenges.has(i) ? `<span class="btn off ok">${t('Défi réussi ✓', 'Challenge won ✓')}</span>` : `<button type="button" class="btn" data-challenge="${i}">${t('Relever le défi ⚡', 'Take the challenge ⚡')}</button>`}</div>`;
     },
     milestone: (i) => {
       const m = milestones[i];
-      return `<p class="eyebrow">Parcours · ${esc(m.year)}</p><h2>${esc(m.title)}</h2><p>${esc(m.text)}</p>`;
+      return `<p class="eyebrow">${t('Parcours', 'Career path')} · ${esc(m.year)}</p><h2>${esc(m.title)}</h2><p>${esc(m.text)}</p>`;
     },
   };
 
+  function rewardHtml() {
+    const time = progress.finalTime ?? progress.time;
+    const best = bestTime();
+    const url = drawBadge({ time: fmtTime(time), lang }).toDataURL('image/png');
+    return `<p class="eyebrow">${t('100 % · Bravo !', '100% · Well done!')}</p><h2>${t('Vous avez tout exploré.', 'You explored everything.')}</h2>
+      <p>${t('Compétences, projets, parcours, défis, et même les bugs. Voici votre badge d’explorateur.', 'Skills, projects, career path, challenges, even the bugs. Here is your explorer badge.')}</p>
+      <img class="w-badge" src="${url}" alt="${t('Badge d’explorateur', 'Explorer badge')}">
+      <p class="w-times">${t('Temps', 'Time')} <b>${fmtTime(time)}</b>${best ? ` · ${t('Record', 'Best')} <b>${fmtTime(best)}</b>` : ''}</p>
+      <div class="w-links">
+        <a class="btn primary" href="${url}" download="badge-explorateur-bip.png">${t('Télécharger le badge', 'Download the badge')}</a>
+        <button type="button" class="btn" data-badge-share>${t('Partager', 'Share')}</button>
+        <a class="btn" href="mailto:${profile.email}">${t('Me contacter', 'Contact me')}</a>
+      </div>`;
+  }
+  async function shareBadge(btn) {
+    const text = t(`J’ai exploré à 100 % le portfolio 3D de ${profile.name}.`, `I explored 100% of ${profile.name}’s 3D portfolio.`);
+    try {
+      if (navigator.share) await navigator.share({ title: profile.name, text, url: profile.site });
+      else {
+        await navigator.clipboard.writeText(`${text} ${profile.site}`);
+        btn.textContent = t('Lien copié ✓', 'Link copied ✓');
+      }
+    } catch {}
+  }
   function finale() {
     sfx.win();
     for (let i = 0; i < 6; i++)
       setTimeout(() => burst(player.pos.x + (Math.random() - 0.5) * 5, player.pos.y + 2.5, player.pos.z + (Math.random() - 0.5) * 5, [0xff6b4a, 0xffd23f, 0x4fd1c5, 0xc084fc, 0xffffff], 60, 7, 7), i * 220);
     player.happy = 4;
-    openPanel(`<p class="eyebrow">100 % · Bravo !</p><h2>Vous avez tout exploré.</h2>
-      <p>Compétences, projets, parcours, et même les bugs. Il ne reste plus qu’à faire connaissance pour de vrai.</p>${links}`);
+    openPanel(rewardHtml());
   }
 
   /* ---------- Jeu de mémoire (Studio) ---------- */
@@ -343,7 +469,7 @@ export async function createGame({ onExit }) {
     simon.state = 'show';
     simon.showIdx = 0;
     simon.timer = 1;
-    toast(`<b>Manche ${round + 1}/${ROUNDS.length}</b><span>Mémorise la suite de notes…</span>`, 'music', 2600);
+    toast(`<b>${t('Manche', 'Round')} ${round + 1}/${ROUNDS.length}</b><span>${t('Mémorise la suite de notes…', 'Memorise the sequence of notes…')}</span>`, 'music', 2600);
   }
   function hitPad(i) {
     pads[i].flash = 1;
@@ -357,7 +483,7 @@ export async function createGame({ onExit }) {
     if (simon.seq[simon.idx] !== i) {
       simon.state = 'idle';
       setTimeout(() => sfx.error(), 250);
-      toast('<b>Fausse note !</b><span>Reparle à l’ampli pour réessayer.</span>', 'music');
+      toast(`<b>${t('Fausse note !', 'Wrong note!')}</b><span>${t('Reparle à l’ampli pour réessayer.', 'Talk to the amp again to retry.')}</span>`, 'music');
       return;
     }
     if (++simon.idx < simon.seq.length) return;
@@ -369,7 +495,7 @@ export async function createGame({ onExit }) {
       setTimeout(() => sfx.win(), 400);
       player.happy = 3;
       burst(ZONES.studio.x, 2, ZONES.studio.z, [0xff6b4a, 0xffd23f, 0x4fd1c5, 0xc084fc], 80, 7, 8);
-      toast('<b>Mélodie retrouvée !</b><span>Oreille absolue, ou presque.</span>', 'music', 5000);
+      toast(`<b>${t('Mélodie retrouvée !', 'Melody recovered!')}</b><span>${t('Oreille absolue, ou presque.', 'Perfect pitch, or near enough.')}</span>`, 'music', 5000);
       progress.melody = true;
       refreshHud();
     }
@@ -382,7 +508,7 @@ export async function createGame({ onExit }) {
       } else {
         simon.state = 'input';
         simon.idx = 0;
-        toast('<b>À toi !</b><span>Saute sur les dalles dans le même ordre.</span>', 'music', 2600);
+        toast(`<b>${t('À toi !', 'Your turn!')}</b><span>${t('Saute sur les dalles dans le même ordre.', 'Jump on the pads in the same order.')}</span>`, 'music', 2600);
       }
     }
     // dalle sous le joueur
@@ -429,22 +555,11 @@ export async function createGame({ onExit }) {
     if (best !== current) {
       current = best;
       promptEl.hidden = !best;
-      if (best) promptEl.innerHTML = `<kbd>${isTouch ? 'Toucher' : 'E'}</kbd> ${esc(best.prompt)}`;
+      if (best) promptEl.innerHTML = `<kbd>${isTouch ? t('Toucher', 'Tap') : 'E'}</kbd> ${esc(best.prompt)}`;
     }
     // Étapes du parcours : validation automatique
     marks.forEach((m, i) => {
-      if (m.done || Math.hypot(player.pos.x - m.x, player.pos.z - m.z) > 2.4) return;
-      m.done = true;
-      m.flag.material = m.flag.material.clone();
-      m.flag.material.color.set(0xff6b4a);
-      m.ring.material.emissiveIntensity = 2;
-      m.ring.material.color.set(0xff6b4a);
-      progress.steps.add(i);
-      sfx.collect(i);
-      burst(m.x, 1, m.z - 1.5, [0xff6b4a, 0xffd23f], 24, 4, 5);
-      const ms = milestones[i];
-      toast(`<small>${esc(ms.year)}</small><b>${esc(ms.title)}</b><span>${esc(ms.text)}</span>`, 'step', 6500);
-      refreshHud();
+      if (!m.done && Math.hypot(player.pos.x - m.x, player.pos.z - m.z) <= 2.4) markStep(i);
     });
     // Puces de compétences
     for (const c of chips) {
@@ -481,7 +596,7 @@ export async function createGame({ onExit }) {
     zoneEl.classList.add('show');
     if (key === 'projects' && !hints.projects) {
       hints.projects = true;
-      setTimeout(() => toast(`<b>Des bugs traînent ici…</b><span>Saute dessus${isTouch ? '' : ' ou fais une pirouette (F)'} pour les résoudre.</span>`, 'bug', 6000), 1800);
+      setTimeout(() => toast(`<b>${t('Des bugs traînent ici…', 'Bugs are lurking here…')}</b><span>${t(`Saute dessus${isTouch ? '' : ' ou fais une pirouette (F)'} pour les résoudre.`, `Jump on them${isTouch ? '' : ' or do a spin (F)'} to fix them.`)}</span>`, 'bug', 6000), 1800);
     }
   }
 
@@ -557,7 +672,8 @@ export async function createGame({ onExit }) {
 
   $('#w-mute').addEventListener('click', (e) => { e.currentTarget.setAttribute('aria-pressed', String(!toggleMute())); });
   $('#w-mute').setAttribute('aria-pressed', String(!isMuted()));
-  $('#w-help').addEventListener('click', () => { $('#w-intro').hidden = false; });
+  $('#w-help').addEventListener('click', () => { refreshSaveBox(); $('#w-intro').hidden = false; });
+  $('#w-lang').addEventListener('click', () => { save(); setLang(lang === 'fr' ? 'en' : 'fr'); });
   $('#w-exit').addEventListener('click', () => onExit());
   $('#w-start').addEventListener('click', () => { $('#w-intro').hidden = true; sfx.unlock(); sfx.open(); canvas.focus({ preventScroll: true }); });
 
@@ -667,7 +783,7 @@ export async function createGame({ onExit }) {
       p.pos.copy(p.safe);
       p.pos.y += 0.5;
       p.vel.set(0, 0, 0);
-      toast('<b>Oups !</b><span>Le vide, ça ne se débugge pas.</span>', '', 2400);
+      toast(`<b>${t('Oups !', 'Oops!')}</b><span>${t('Le vide, ça ne se débugge pas.', 'You can’t debug the void.')}</span>`, '', 2400);
     }
 
     const hs = Math.hypot(p.vel.x, p.vel.z);
@@ -727,14 +843,33 @@ export async function createGame({ onExit }) {
     updateSimon(dt);
     updateInteractions();
     updateZone();
+    updateClock(dt);
     for (const fn of level.animated) fn(time, dt);
     updateParticles(dt);
     updateCamera(dt);
     composer.render();
   }
 
+  const resumed = restore();
   refreshHud();
   camera.position.set(0, 6, 16);
+
+  // Reprise d'une partie sauvegardée, remise à zéro, badge
+  const saveBox = $('#w-save');
+  function refreshSaveBox() {
+    if (progress.time < 1 && !progress.finale) { saveBox.hidden = true; return; }
+    saveBox.hidden = false;
+    saveBox.innerHTML = `<span>${progress.finale ? t('Monde exploré à 100 %.', 'World 100% explored.') : t(`Partie reprise à ${$('#w-percent').textContent}.`, `Game resumed at ${$('#w-percent').textContent}.`)}</span>
+      ${progress.finale ? `<button type="button" class="btn small" data-save="badge">${t('Revoir mon badge', 'See my badge')}</button>` : ''}
+      <button type="button" class="btn small" data-save="reset">${t('Recommencer à zéro', 'Start over')}</button>`;
+  }
+  saveBox.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-save]')?.dataset.save;
+    if (a === 'reset') resetSave();
+    if (a === 'badge') { $('#w-intro').hidden = true; openPanel(rewardHtml()); }
+  });
+  refreshSaveBox();
+  if (resumed) $('#w-start').textContent = t('Reprendre', 'Resume');
 
   const api = {
     resume() {
@@ -746,11 +881,12 @@ export async function createGame({ onExit }) {
     },
     pause() {
       running = false;
+      save();
       cancelAnimationFrame(raf);
       keys.clear();
     },
     // Accès pour le débogage dans la console
-    debug: { player, progress, cam, chips, bugs, simon, pads, keys, interact, renderer, step: (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) tick(dt); } },
+    debug: { player, progress, save, restore, openChallenge, finale,  cam, chips, bugs, simon, pads, keys, interact, renderer, step: (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) tick(dt); } },
   };
   return api;
 }

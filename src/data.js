@@ -1,117 +1,119 @@
 // Tout le contenu du portfolio est ici : modifie ce fichier pour mettre à jour
 // à la fois la version classique, le monde 3D et le CV.
 
+import { t } from './i18n.js';
+
 export const profile = {
   name: 'Sébastien Demange',
   first: 'Sébastien',
   last: 'Demange',
-  title: 'Développeur Web Full-Stack',
+  title: t('Développeur Web Full-Stack', 'Full-Stack Web Developer'),
   location: 'Metz, Grand Est',
   email: 'sebastien050599@hotmail.fr',
   // Adresse du site en ligne. Si elle change, régénère aussi public/qr-site.svg (npm run qr).
   site: 'https://sebastiendemange.netlify.app/',
   linkedin: 'https://www.linkedin.com/in/s%C3%A9bastien-demange-5a4b03243/',
   github: 'https://github.com/SEBonduel',
-  status: 'Basé à Metz',
+  status: t('Basé à Metz', 'Based in Metz'),
   about: [
-    'Passionné de développement web, de musique et de production vidéo, j’ai commencé à coder en 2021 pendant mon BTS. Depuis, je transforme cette passion en métier.',
-    'Touche-à-tout et curieux façon MacGyver, je démonte, je teste et je ne lâche un bug qu’une fois résolu.',
-    'Guitariste depuis des années. Comme en développement, tout est histoire de rythme, de structure et de petites variations qui font la différence entre un morceau qui sonne juste et un code qui tourne rond.',
+    t('Passionné de développement web, de musique et de production vidéo, j’ai commencé à coder en 2021 pendant mon BTS. Depuis, je transforme cette passion en métier.', 'Passionate about web development, music and video production, I started coding in 2021 during my BTS diploma. Since then, I’ve been turning that passion into a career.'),
+    t('Touche-à-tout et curieux façon MacGyver, je démonte, je teste et je ne lâche un bug qu’une fois résolu.', 'A curious jack of all trades, MacGyver style, I take things apart, I test, and I only let go of a bug once it’s fixed.'),
+    t('Guitariste depuis des années. Comme en développement, tout est histoire de rythme, de structure et de petites variations qui font la différence entre un morceau qui sonne juste et un code qui tourne rond.', 'A guitarist for years. As in development, it’s all about rhythm, structure and the small variations that make the difference between a tune that sounds right and code that runs smoothly.'),
   ],
 };
 
 export const experiences = [
   {
-    period: 'Sept. 2025 → Aujourd’hui',
-    role: 'Développeur Web Full-Stack',
+    period: t('Sept. 2025 → Aujourd’hui', 'Sept. 2025 → Present'),
+    role: t('Développeur Web Full-Stack', 'Full-Stack Web Developer'),
     company: 'All in Box',
     type: '',
-    place: 'Woippy (57) · Hybride',
-    text: 'Développement de la plateforme All in Box, un CRM marketing tout-en-un qui aide les commerces de proximité à communiquer avec leurs clients et à les fidéliser.',
+    place: t('Woippy (57) · Hybride', 'Woippy (57) · Hybrid'),
+    text: t('Développement de la plateforme All in Box, un CRM marketing tout-en-un qui aide les commerces de proximité à communiquer avec leurs clients et à les fidéliser.', 'Building the All in Box platform, an all-in-one marketing CRM that helps local shops talk to their customers and keep them coming back.'),
   },
   {
-    period: 'Mai 2025 → Sept. 2025',
-    role: 'Développeur Web Full-Stack',
+    period: t('Mai 2025 → Sept. 2025', 'May 2025 → Sept. 2025'),
+    role: t('Développeur Web Full-Stack', 'Full-Stack Web Developer'),
     company: 'PMB Software',
-    type: 'CDI',
+    type: t('CDI', 'Permanent contract'),
     place: 'Maxéville (54)',
-    text: 'Développement et maintenance d’applications web au sein de l’équipe technique.',
+    text: t('Développement et maintenance d’applications web au sein de l’équipe technique.', 'Development and maintenance of web applications within the technical team.'),
   },
   {
-    period: 'Avr. 2023 → Août 2023',
-    role: 'Stagiaire en développement web',
+    period: t('Avr. 2023 → Août 2023', 'Apr. 2023 → Aug. 2023'),
+    role: t('Stagiaire en développement web', 'Web Development Intern'),
     company: 'ENSGSI · Laboratoire ERPI',
-    type: 'Stage',
+    type: t('Stage', 'Internship'),
     place: 'Nancy (54)',
-    text: 'Conception et développement de ConsensUs, une application d’aide à la décision multi-acteurs qui soutient la recherche de consensus dans les projets d’innovation. Utilisée aujourd’hui à des fins d’enseignement.',
-    tags: ['React', 'Firebase', 'UX', 'Méthodes agiles'],
+    text: t('Conception et développement de ConsensUs, une application d’aide à la décision multi-acteurs qui soutient la recherche de consensus dans les projets d’innovation. Utilisée aujourd’hui à des fins d’enseignement.', 'Design and development of ConsensUs, a multi-stakeholder decision support app that helps innovation projects reach consensus. Now used for teaching.'),
+    tags: ['React', 'Firebase', 'UX', t('Méthodes agiles', 'Agile methods')],
   },
 ];
 
 export const otherJobs = [
-  { period: '2024 → 2025', role: 'Responsable Lasermaxx', company: 'Cosmic Park 54', text: 'Réparation et maintenance du matériel de laser game.' },
-  { period: '2021 → 2024', role: 'Équipier polyvalent', company: 'Burger King · KFC', text: 'Travail en équipe, rythme soutenu, relation client.' },
-  { period: 'Étés 2019 · 2020', role: 'Hôte de caisse, chargé des stocks', company: 'E.Leclerc', text: '' },
+  { period: '2024 → 2025', role: t('Responsable Lasermaxx', 'Lasermaxx Manager'), company: 'Cosmic Park 54', text: t('Réparation et maintenance du matériel de laser game.', 'Repair and maintenance of laser tag equipment.') },
+  { period: '2021 → 2024', role: t('Équipier polyvalent', 'Crew Member'), company: 'Burger King · KFC', text: t('Travail en équipe, rythme soutenu, relation client.', 'Teamwork, fast pace, customer service.') },
+  { period: t('Étés 2019 · 2020', 'Summers 2019 · 2020'), role: t('Hôte de caisse, chargé des stocks', 'Cashier, stock handler'), company: 'E.Leclerc', text: '' },
 ];
 
 export const education = [
-  { period: '2025 → 2027', title: 'Expert en systèmes d’information', school: 'Mewo, Metz', note: '' },
-  { period: '2022 → 2023', title: 'Licence pro CIASIE', school: 'IUT Nancy-Charlemagne', note: 'Conception-Intégration d’Applications et Services Web pour l’Entreprise · Mention Assez Bien' },
-  { period: '2020 → 2022', title: 'BTS SNIR', school: 'Lycée Charles de Foucauld, Nancy', note: 'Systèmes numériques, option informatique et réseaux' },
-  { period: '2019 → 2020', title: 'Licence 1 Mathématiques-Informatique', school: 'Université de Lorraine, Nancy', note: '' },
-  { period: '2019', title: 'Baccalauréat scientifique', school: 'Lycée Jean Lurçat, Bruyères', note: '' },
+  { period: '2025 → 2027', title: t('Expert en systèmes d’information', 'Information Systems Expert'), school: 'Mewo, Metz', note: '' },
+  { period: '2022 → 2023', title: t('Licence pro CIASIE', 'Vocational bachelor’s, CIASIE'), school: 'IUT Nancy-Charlemagne', note: t('Conception-Intégration d’Applications et Services Web pour l’Entreprise · Mention Assez Bien', 'Design and integration of web applications and services for business · With honours') },
+  { period: '2020 → 2022', title: 'BTS SNIR', school: 'Lycée Charles de Foucauld, Nancy', note: t('Systèmes numériques, option informatique et réseaux', 'Two-year technical degree in digital systems, IT and networks option') },
+  { period: '2019 → 2020', title: t('Licence 1 Mathématiques-Informatique', 'First year of a BSc in Maths and Computer Science'), school: 'Université de Lorraine, Nancy', note: '' },
+  { period: '2019', title: t('Baccalauréat scientifique', 'Science baccalaureate'), school: 'Lycée Jean Lurçat, Bruyères', note: '' },
 ];
 
 // offline: true → le site ne répondait plus le 15/12/2026 ; retire la ligne quand il est de retour.
 export const projects = [
-  { id: 'proov', colors: ['#111827', '#34d399'], name: 'Proov', year: '2026', text: 'Plateforme de recrutement par la preuve du code, réalisée pour le MEWO Dev Challenge 2026. Elle analyse les dépôts GitHub des candidats et les classe pour chaque offre avec un score explicable.', short: 'Recrutement par la preuve du code, réalisé pour le MEWO Dev Challenge 2026.', stack: ['Next.js', 'TypeScript', 'PostgreSQL'], url: 'https://proov-lac.vercel.app' },
-  { id: 'carbulive', colors: ['#0f766e', '#facc15'], name: 'CarbuLive', year: '2026', text: 'Prix des carburants et bornes de recharge en temps réel sur une carte, à partir des données officielles.', stack: ['JavaScript', 'Leaflet', 'Open data'], url: 'https://carbulive.netlify.app/' },
-  { id: 'gr0ut-site', colors: ['#7f1d1d', '#f97316'], name: 'GR0UT', year: '2026', text: 'Site vitrine de la communauté francophone GR0UT sur World of Tanks, avec les statistiques des clans en direct.', short: 'Site vitrine d’une communauté World of Tanks, avec statistiques en direct.', stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare'], url: 'https://gr0ut.pages.dev' },
-  { id: 'discord-bots', colors: ['#5865f2', '#8b5cf6'], name: 'Bots Discord', year: '2026', text: 'Une série de bots pour une communauté de joueurs. Alertes de batailles, statistiques de clan et sondages de disponibilité.', short: 'Alertes, statistiques de clan et sondages pour une communauté de joueurs.', stack: ['Python', 'JavaScript', 'Cloudflare Workers'], url: 'https://github.com/SEBonduel?tab=repositories&q=gr0ut', linkLabel: 'Voir le code' },
-  { id: 'see-weather', colors: ['#3b82f6', '#22d3ee'], name: 'See Weather', year: '2025', text: 'Application météo en temps réel.', stack: ['React', 'TailwindCSS'], url: 'https://see-wea-ther.netlify.app/' },
-  { id: 'amap', colors: ['#3f9b5b', '#c6e377'], name: 'Amap Collaborative', year: '2025', text: 'Application web pour gérer des AMAP en ligne.', stack: ['React', 'PHP'], url: 'https://amap-co.fr/', offline: true },
-  { id: 'consensus', colors: ['#7c5cff', '#ff8fb1'], name: 'ConsensUs', year: '2023', text: 'Aide à la décision multi-acteurs, développée au laboratoire ERPI.', stack: ['React', 'Firebase'], url: 'https://consens-us.netlify.app/' },
-  { id: 'spotelec', colors: ['#f59e0b', '#ef4444'], name: 'Spot’Elec', year: '2023', text: 'Site vitrine pour un électricien.', stack: ['HTML', 'CSS', 'JavaScript'], url: 'https://www.spotelec.fr/', offline: true },
-  { id: 'password', colors: ['#0ea5a4', '#a3e635'], name: 'Password Generator', year: '2024', text: 'Générateur de mots de passe aléatoires.', stack: ['React'], url: 'https://generateur-mot-de-passe.netlify.app/' },
-  { id: 'portfolio-2025', colors: ['#1e3a8a', '#38bdf8'], name: 'Portfolio 2025', year: '2025', text: 'Mon précédent portfolio.', stack: ['React', 'TailwindCSS'], url: 'https://sebastiendemange2k25.netlify.app/' },
-  { id: 'portfolio-2024', colors: ['#be185d', '#fb923c'], name: 'Portfolio 2024', year: '2024', text: 'Deuxième portfolio, avec animations dynamiques.', stack: ['HTML', 'CSS', 'JavaScript'], url: 'https://sebastiendemange2k24.netlify.app/' },
-  { id: 'portfolio-2022', colors: ['#475569', '#cbd5e1'], name: 'Portfolio 2022', year: '2022', text: 'Mon tout premier portfolio.', stack: ['HTML', 'CSS', 'JavaScript'], url: 'https://sebastiendemange2k22.netlify.app/' },
+  { id: 'proov', image: '/projects/proov.jpg', colors: ['#111827', '#34d399'], name: 'Proov', year: '2026', text: t('Plateforme de recrutement par la preuve du code, réalisée pour le MEWO Dev Challenge 2026. Elle analyse les dépôts GitHub des candidats et les classe pour chaque offre avec un score explicable.', 'A proof-by-code recruitment platform, built for the MEWO Dev Challenge 2026. It analyses candidates’ GitHub repositories and ranks them for each job with an explainable score.'), short: t('Recrutement par la preuve du code, réalisé pour le MEWO Dev Challenge 2026.', 'Proof-by-code recruitment, built for the MEWO Dev Challenge 2026.'), stack: ['Next.js', 'TypeScript', 'PostgreSQL'], url: 'https://proov-lac.vercel.app' },
+  { id: 'carbulive', image: '/projects/carbulive.jpg', colors: ['#0f766e', '#facc15'], name: 'CarbuLive', year: '2026', text: t('Prix des carburants et bornes de recharge en temps réel sur une carte, à partir des données officielles.', 'Real-time fuel prices and charging stations on a map, based on official data.'), stack: ['JavaScript', 'Leaflet', 'Open data'], url: 'https://carbulive.netlify.app/' },
+  { id: 'gr0ut-site', image: '/projects/gr0ut-site.jpg', colors: ['#7f1d1d', '#f97316'], name: 'GR0UT', year: '2026', text: t('Site vitrine de la communauté francophone GR0UT sur World of Tanks, avec les statistiques des clans en direct.', 'Showcase site for GR0UT, a French-speaking World of Tanks community, with live clan statistics.'), short: t('Site vitrine d’une communauté World of Tanks, avec statistiques en direct.', 'Showcase site for a World of Tanks community, with live statistics.'), stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare'], url: 'https://gr0ut.pages.dev' },
+  { id: 'discord-bots', colors: ['#5865f2', '#8b5cf6'], name: 'Bots Discord', year: '2026', text: t('Une série de bots pour une communauté de joueurs. Alertes de batailles, statistiques de clan et sondages de disponibilité.', 'A set of bots for a gaming community. Battle alerts, clan statistics and availability polls.'), short: t('Alertes, statistiques de clan et sondages pour une communauté de joueurs.', 'Alerts, clan statistics and polls for a gaming community.'), stack: ['Python', 'JavaScript', 'Cloudflare Workers'], url: 'https://github.com/SEBonduel?tab=repositories&q=gr0ut', linkLabel: t('Voir le code', 'View the code') },
+  { id: 'see-weather', image: '/projects/see-weather.jpg', colors: ['#3b82f6', '#22d3ee'], name: 'See Weather', year: '2025', text: t('Application météo en temps réel.', 'Real-time weather app.'), stack: ['React', 'TailwindCSS'], url: 'https://see-wea-ther.netlify.app/' },
+  { id: 'amap', colors: ['#3f9b5b', '#c6e377'], name: 'Amap Collaborative', year: '2025', text: t('Application web pour gérer des AMAP en ligne.', 'Web app for managing AMAPs (local farm box schemes) online.'), stack: ['React', 'PHP'], url: 'https://amap-co.fr/', offline: true },
+  { id: 'consensus', image: '/projects/consensus.jpg', colors: ['#7c5cff', '#ff8fb1'], name: 'ConsensUs', year: '2023', text: t('Aide à la décision multi-acteurs, développée au laboratoire ERPI.', 'Multi-stakeholder decision support tool, developed at the ERPI lab.'), stack: ['React', 'Firebase'], url: 'https://consens-us.netlify.app/' },
+  { id: 'spotelec', colors: ['#f59e0b', '#ef4444'], name: 'Spot’Elec', year: '2023', text: t('Site vitrine pour un électricien.', 'Showcase site for an electrician.'), stack: ['HTML', 'CSS', 'JavaScript'], url: 'https://www.spotelec.fr/', offline: true },
+  { id: 'password', image: '/projects/password.jpg', colors: ['#0ea5a4', '#a3e635'], name: 'Password Generator', year: '2024', text: t('Générateur de mots de passe aléatoires.', 'Random password generator.'), stack: ['React'], url: 'https://generateur-mot-de-passe.netlify.app/' },
+  { id: 'portfolio-2025', image: '/projects/portfolio-2025.jpg', colors: ['#1e3a8a', '#38bdf8'], name: 'Portfolio 2025', year: '2025', text: t('Mon précédent portfolio.', 'My previous portfolio.'), stack: ['React', 'TailwindCSS'], url: 'https://sebastiendemange2k25.netlify.app/' },
+  { id: 'portfolio-2024', image: '/projects/portfolio-2024.jpg', colors: ['#be185d', '#fb923c'], name: 'Portfolio 2024', year: '2024', text: t('Deuxième portfolio, avec animations dynamiques.', 'Second portfolio, with dynamic animations.'), stack: ['HTML', 'CSS', 'JavaScript'], url: 'https://sebastiendemange2k24.netlify.app/' },
+  { id: 'portfolio-2022', image: '/projects/portfolio-2022.jpg', colors: ['#475569', '#cbd5e1'], name: 'Portfolio 2022', year: '2022', text: t('Mon tout premier portfolio.', 'My very first portfolio.'), stack: ['HTML', 'CSS', 'JavaScript'], url: 'https://sebastiendemange2k22.netlify.app/' },
 ];
 
 export const skillGroups = [
   { id: 'front', name: 'Front-end', color: '#ff7a59', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'ReactJS', 'Next.js', 'VueJS', 'TailwindCSS', 'Bootstrap', 'SASS', 'Leaflet', 'Three.js'] },
   { id: 'back', name: 'Back-end', color: '#4fd1c5', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'PostgreSQL', 'MongoDB', 'Java', 'C#'] },
   { id: 'mobile', name: 'Mobile', color: '#c084fc', items: ['Flutter', 'WebView'] },
-  { id: 'tools', name: 'Outils & méthodes', color: '#ffd23f', items: ['Docker', 'Cloudflare Workers', 'Git', 'GitHub', 'GitLab', 'VS Code', 'Figma', 'WordPress', 'Scrum'] },
+  { id: 'tools', name: t('Outils & méthodes', 'Tools & methods'), color: '#ffd23f', items: ['Docker', 'Cloudflare Workers', 'Git', 'GitHub', 'GitLab', 'VS Code', 'Figma', 'WordPress', 'Scrum'] },
 ];
 
 export const extras = {
   languages: [
-    { name: 'Français', level: 'Natif' },
-    { name: 'Anglais', level: 'B1' },
-    { name: 'Allemand', level: 'A2' },
+    { name: t('Français', 'French'), level: t('Natif', 'Native') },
+    { name: t('Anglais', 'English'), level: 'B1' },
+    { name: t('Allemand', 'German'), level: 'A2' },
   ],
-  soft: ['Autonomie', 'Rigueur', 'Travail en équipe', 'Communication', 'Adaptabilité'],
-  hobbies: ['Guitare', 'Course à pied', 'Production vidéo'],
-  mobility: 'Permis B · Véhicule personnel',
+  soft: [t('Autonomie', 'Independence'), t('Rigueur', 'Rigour'), t('Travail en équipe', 'Teamwork'), 'Communication', t('Adaptabilité', 'Adaptability')],
+  hobbies: [t('Guitare', 'Guitar'), t('Photographie', 'Photography'), t('Course à pied', 'Running'), t('Production vidéo', 'Video production')],
+  mobility: t('Permis B · Véhicule personnel', 'Driving licence · Own vehicle'),
 };
 
 // Étapes du « sentier du parcours » dans le monde 3D
 export const milestones = [
-  { year: '2019', title: 'Baccalauréat scientifique', text: 'Lycée Jean Lurçat, Bruyères (88).' },
-  { year: '2019-20', title: 'L1 Mathématiques-Informatique', text: 'Université de Lorraine, Nancy.' },
-  { year: '2020-22', title: 'BTS SNIR', text: 'Lycée Charles de Foucauld, Nancy. Premières lignes de code en 2021.' },
-  { year: '2022-23', title: 'Licence pro CIASIE', text: 'IUT Nancy-Charlemagne · Mention Assez Bien.' },
-  { year: '2023', title: 'Stage à l’ENSGSI', text: 'Laboratoire ERPI, création de ConsensUs, application d’aide à la décision.' },
-  { year: '2025', title: 'PMB Software', text: 'Développeur Web Full-Stack en CDI, Maxéville.' },
-  { year: '2025-27', title: 'All in Box + Mewo', text: 'Développeur full-stack chez All in Box et titre Expert en systèmes d’information à Mewo.' },
+  { year: '2019', title: t('Baccalauréat scientifique', 'Science baccalaureate'), text: 'Lycée Jean Lurçat, Bruyères (88).' },
+  { year: '2019-20', title: t('L1 Mathématiques-Informatique', 'Year 1, Maths and Computer Science'), text: 'Université de Lorraine, Nancy.' },
+  { year: '2020-22', title: 'BTS SNIR', text: t('Lycée Charles de Foucauld, Nancy. Premières lignes de code en 2021.', 'Lycée Charles de Foucauld, Nancy. First lines of code in 2021.') },
+  { year: '2022-23', title: t('Licence pro CIASIE', 'Vocational bachelor’s, CIASIE'), text: t('IUT Nancy-Charlemagne · Mention Assez Bien.', 'IUT Nancy-Charlemagne · With honours.') },
+  { year: '2023', title: t('Stage à l’ENSGSI', 'Internship at ENSGSI'), text: t('Laboratoire ERPI, création de ConsensUs, application d’aide à la décision.', 'ERPI lab, creation of ConsensUs, a decision support app.') },
+  { year: '2025', title: 'PMB Software', text: t('Développeur Web Full-Stack en CDI, Maxéville.', 'Full-Stack Web Developer on a permanent contract, Maxéville.') },
+  { year: '2025-27', title: 'All in Box + Mewo', text: t('Développeur full-stack chez All in Box et titre Expert en systèmes d’information à Mewo.', 'Full-stack developer at All in Box and Information Systems Expert qualification at Mewo.') },
 ];
 
 export const bugNames = [
   'undefined is not a function',
-  'Ça marche sur ma machine',
-  'Conflit de merge',
-  'Boucle infinie',
-  'Le div qui refuse de se centrer',
-  'Point-virgule manquant',
+  t('Ça marche sur ma machine', 'Works on my machine'),
+  t('Conflit de merge', 'Merge conflict'),
+  t('Boucle infinie', 'Infinite loop'),
+  t('Le div qui refuse de se centrer', 'The div that refuses to centre'),
+  t('Point-virgule manquant', 'Missing semicolon'),
 ];

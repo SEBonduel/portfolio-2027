@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { projects, skillGroups, milestones } from '../data.js';
 import { drawCover } from '../covers.js';
+import { t } from '../i18n.js';
 
 const FONT = '"Bricolage Grotesque Variable", system-ui, sans-serif';
 
@@ -51,11 +52,11 @@ export function makeLabel(text, { size = 64, weight = 700, color = '#141829', bg
 }
 
 export const ZONES = {
-  hub: { x: 0, z: 0, r: 10, name: 'Camp de base', sub: 'Choisis une direction' },
-  projects: { x: 0, z: -34, r: 14, name: 'Place des Projets', sub: 'Approche-toi d’une borne' },
-  skills: { x: 34, z: 0, r: 13, name: 'Jardin des Compétences', sub: 'Attrape toutes les puces' },
-  studio: { x: 0, z: 34, r: 11, name: 'Le Studio', sub: 'Un petit jeu de mémoire ?' },
-  path: { x: -41, z: 0, r: 30, name: 'Sentier du Parcours', sub: 'De 2019 à aujourd’hui' },
+  hub: { x: 0, z: 0, r: 10, name: t('Camp de base', 'Base camp'), sub: t('Choisis une direction', 'Pick a direction') },
+  projects: { x: 0, z: -34, r: 14, name: t('Place des Projets', 'Projects Square'), sub: t('Approche-toi d’une borne', 'Walk up to a kiosk') },
+  skills: { x: 34, z: 0, r: 13, name: t('Jardin des Compétences', 'Skills Garden'), sub: t('Attrape toutes les puces', 'Grab every chip') },
+  studio: { x: 0, z: 34, r: 11, name: t('Le Studio', 'The Studio'), sub: t('Un petit jeu de mémoire ?', 'Fancy a memory game?') },
+  path: { x: -41, z: 0, r: 30, name: t('Sentier du Parcours', 'Career Trail'), sub: t('De 2019 à aujourd’hui', 'From 2019 to today') },
 };
 
 export function buildLevel(scene) {
@@ -250,10 +251,10 @@ export function buildLevel(scene) {
     scene.add(l);
     colliders.push({ x, z, r: 0.3 });
   }
-  signpost(-2.4, -8.2, '↑ Projets', 0);
-  signpost(8.2, -2.4, 'Compétences →', Math.PI / 2);
-  signpost(2.4, 8.2, '↓ Le Studio', 0);
-  signpost(-8.2, 2.4, '← Parcours', Math.PI / 2);
+  signpost(-2.4, -8.2, t('↑ Projets', '↑ Projects'), 0);
+  signpost(8.2, -2.4, t('Compétences →', 'Skills →'), Math.PI / 2);
+  signpost(2.4, 8.2, t('↓ Le Studio', '↓ The Studio'), 0);
+  signpost(-8.2, 2.4, t('← Parcours', '← Career'), Math.PI / 2);
 
   // Panneau « À propos » avec la photo
   {
@@ -275,11 +276,11 @@ export function buildLevel(scene) {
     }
     g.add(frame, photo);
     scene.add(g);
-    const l = makeLabel('Qui est Sébastien ?', { height: 0.5 });
+    const l = makeLabel(t('Qui est Sébastien ?', 'Who is Sébastien?'), { height: 0.5 });
     l.position.set(-4.6, 4.05, -4.2);
     scene.add(l);
     colliders.push({ x: -4.6, z: -4.2, r: 1.2 });
-    interactables.push({ id: 'about', x: -4.6, z: -4.2, r: 3.2, prompt: 'Qui est Sébastien ?' });
+    interactables.push({ id: 'about', x: -4.6, z: -4.2, r: 3.2, prompt: t('Qui est Sébastien ?', 'Who is Sébastien?') });
   }
 
   // Antenne « Contact »
@@ -305,7 +306,7 @@ export function buildLevel(scene) {
     l.position.set(4.8, 4.5, -4.2);
     scene.add(l);
     colliders.push({ x: 4.8, z: -4.2, r: 0.6 });
-    interactables.push({ id: 'contact', x: 4.8, z: -4.2, r: 3, prompt: 'Me contacter' });
+    interactables.push({ id: 'contact', x: 4.8, z: -4.2, r: 3, prompt: t('Me contacter', 'Contact me') });
   }
 
   /* ---------- Place des projets ---------- */
@@ -326,7 +327,7 @@ export function buildLevel(scene) {
     const frame = new THREE.Mesh(new RoundedBoxGeometry(2.7, 1.8, 0.2, 4, 0.1), std(0x141829, { roughness: 0.4 }));
     frame.position.y = 2.2;
     frame.rotation.x = -0.12;
-    const tex = new THREE.CanvasTexture(drawCover(p, 800, 500));
+    const tex = p.image ? new THREE.TextureLoader().load(p.image) : new THREE.CanvasTexture(drawCover(p, 800, 500));
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 4;
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.56), new THREE.MeshBasicMaterial({ map: tex }));
@@ -339,7 +340,7 @@ export function buildLevel(scene) {
     l.position.set(x, 3.6, z);
     scene.add(l);
     colliders.push({ x, z, r: 0.95 });
-    interactables.push({ id: 'project', index: i, x, z, r: 3, prompt: `Voir « ${p.name} »` });
+    interactables.push({ id: 'project', index: i, x, z, r: 3, prompt: t(`Voir « ${p.name} »`, `View “${p.name}”`) });
   });
 
   /* ---------- Jardin des compétences ---------- */
@@ -418,7 +419,7 @@ export function buildLevel(scene) {
     l.position.set(ox, 4.1, oz);
     scene.add(l);
     colliders.push({ x: ox, z: oz, r: 0.25 });
-    interactables.push({ id: 'milestone', index: i, x, z, r: 2.6, prompt: `Relire « ${m.title} »` });
+    interactables.push({ id: 'milestone', index: i, x, z, r: 2.6, prompt: t(`Relire « ${m.title} »`, `Reread “${m.title}”`) });
     return { x, z, flag, ring, done: false, raise: 0 };
   });
   animated.push((t, dt) => {
@@ -436,7 +437,7 @@ export function buildLevel(scene) {
     const pad = add(new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1, 0.16, 28), new THREE.MeshStandardMaterial({ color: 0x141829, emissive: 0x4fd1c5, emissiveIntensity: 1.2 })), { cast: false });
     pad.position.set(x - 1.6, 0.08, z + 1.2);
     animated.push((t) => (pad.material.emissiveIntensity = 1 + Math.sin(t * 3) * 0.6));
-    interactables.push({ id: 'teleport', x: x - 1.6, z: z + 1.2, r: 1.4, prompt: 'Retour au camp de base' });
+    interactables.push({ id: 'teleport', x: x - 1.6, z: z + 1.2, r: 1.4, prompt: t('Retour au camp de base', 'Back to base camp') });
   }
 
   /* ---------- Le Studio ---------- */
@@ -468,11 +469,11 @@ export function buildLevel(scene) {
     amp.add(grill, led);
     amp.rotation.y = Math.PI;
     animated.push((t) => (grill.scale.setScalar(1 + Math.sin(t * 9) * 0.02)));
-    const l = makeLabel('Jeu de mémoire', { height: 0.5 });
+    const l = makeLabel(t('Jeu de mémoire', 'Memory game'), { height: 0.5 });
     l.position.set(Z.studio.x, 2.3, Z.studio.z);
     scene.add(l);
     colliders.push({ x: Z.studio.x, z: Z.studio.z, r: 1 });
-    interactables.push({ id: 'simon', x: Z.studio.x, z: Z.studio.z, r: 2.8, prompt: 'Lancer le jeu de mémoire' });
+    interactables.push({ id: 'simon', x: Z.studio.x, z: Z.studio.z, r: 2.8, prompt: t('Lancer le jeu de mémoire', 'Start the memory game') });
 
     // Guitare géante
     const g = new THREE.Group();

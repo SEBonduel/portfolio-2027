@@ -4,6 +4,11 @@ import '@fontsource/jetbrains-mono/500.css';
 import './styles.css';
 import { renderClassic } from './classic.js';
 import { createLanding } from './landing.js';
+import { t, lang, setLang, applyStaticI18n } from './i18n.js';
+
+applyStaticI18n();
+if (lang === 'en') document.title = 'Sébastien Demange · Full-Stack Web Developer';
+document.querySelector('#l-lang').addEventListener('click', () => setLang(lang === 'fr' ? 'en' : 'fr'));
 
 const views = {
   landing: document.querySelector('#landing'),
@@ -36,7 +41,7 @@ async function enterWorld() {
       window.__game = game;
     } catch (err) {
       console.error(err);
-      loader.innerHTML = '<span>Le monde 3D n’a pas pu démarrer sur cet appareil.<br><a href="#/classique">Voir la version classique →</a></span>';
+      loader.innerHTML = `<span>${t('Le monde 3D n’a pas pu démarrer sur cet appareil.', 'The 3D world could not start on this device.')}<br><a href="#/classique">${t('Voir la version classique →', 'See the classic version →')}</a></span>`;
       return;
     }
   }
