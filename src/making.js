@@ -12,7 +12,7 @@ const audit = {
     ['100', t('accessibilité', 'accessibility')],
     ['100', t('référencement', 'SEO')],
   ],
-  note: t('Scores sur 100, mesurés avec Lighthouse le 18 décembre 2026 sur la version classique. Sur mobile simulé, la performance varie de 69 à 88 selon les mesures.', 'Scores out of 100, measured with Lighthouse on 18 December 2026 on the classic version. On simulated mobile, performance ranges from 69 to 88 depending on the run.'),
+  note: t('Scores sur 100, mesurés avec Lighthouse le 18 décembre 2026 sur la version classique. Sur mobile simulé, la performance varie de 82 à 87 selon les mesures.', 'Scores out of 100, measured with Lighthouse on 18 December 2026 on the classic version. On simulated mobile, performance ranges from 82 to 87 depending on the run.'),
 };
 
 const choices = [
