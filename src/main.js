@@ -3,7 +3,6 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './styles.css';
 import { renderClassic } from './classic.js';
-import { createLanding } from './landing.js';
 import { renderMaking } from './making.js';
 import { initTheme } from './theme.js';
 import { t, lang, setLang, applyStaticI18n } from './i18n.js';
@@ -24,7 +23,27 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 renderClassic(views.classic);
 renderMaking(views.making);
 initTheme();
-const landing = createLanding();
+
+// La scène 3D de l'accueil (et Three.js avec elle) n'est téléchargée que si l'accueil s'affiche
+const landing = {
+  scene: null,
+  loading: null,
+  wanted: false,
+  resume() {
+    this.wanted = true;
+    if (this.scene) return this.scene.resume();
+    this.loading ??= import('./landing.js')
+      .then((m) => {
+        this.scene = m.createLanding();
+        if (this.wanted) this.scene.resume();
+      })
+      .catch((err) => console.error(err));
+  },
+  pause() {
+    this.wanted = false;
+    this.scene?.pause();
+  },
+};
 
 let game = null;
 let gameLoading = null;
