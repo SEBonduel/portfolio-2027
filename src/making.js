@@ -39,11 +39,10 @@ export function renderMaking(root) {
   root.innerHTML = `
   <nav class="c-nav">
     <a class="logo" href="#/" aria-label="${t('Retour à l’accueil', 'Back to home')}">SD<i>.</i></a>
-    <div class="c-nav-links"><a href="#/classique">${t('← Retour au portfolio', '← Back to the portfolio')}</a></div>
     <div class="c-nav-cta">
       ${themeButton()}
       <button class="btn small c-lang" type="button" aria-label="${t('Passer le site en anglais', 'Switch the site to French')}">${lang === 'fr' ? 'EN' : 'FR'}</button>
-      <a class="btn small primary" href="#/classique">Portfolio</a>
+      <a class="btn small primary" href="#/classique">${t('Retour au portfolio', 'Back to the portfolio')}</a>
     </div>
   </nav>
 
@@ -73,7 +72,7 @@ export function renderMaking(root) {
     </ol>
   </section>
 
-  <footer class="c-footer"><span>Portfolio 2027 · ${profile.name}</span><a href="#/classique">${t('← Retour au portfolio', '← Back to the portfolio')}</a><span>${t('Conçu et développé à Metz', 'Designed and built in Metz')}</span></footer>`;
+  <footer class="c-footer"><span>Portfolio 2027 · ${profile.name}</span><a class="c-pill" href="#/classique"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 10v9h11v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('Retour au portfolio', 'Back to the portfolio')}</a><span>${t('Conçu et développé à Metz', 'Designed and built in Metz')}</span></footer>`;
 
   root.querySelector('.c-lang').addEventListener('click', () => setLang(lang === 'fr' ? 'en' : 'fr'));
 }

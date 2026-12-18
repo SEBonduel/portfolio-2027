@@ -147,7 +147,7 @@ export function renderClassic(root) {
     </div>
   </section>
 
-  <footer class="c-footer"><span>Portfolio 2027 · ${esc(profile.name)}</span><a href="#/coulisses">${t('Comment ce site est fait →', 'How this site is built →')}</a><span>${t('Conçu et développé à Metz', 'Designed and built in Metz')}</span></footer>`;
+  <footer class="c-footer"><span>Portfolio 2027 · ${esc(profile.name)}</span><a class="c-pill" href="#/coulisses"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('Comment ce site est fait', 'How this site is built')}</a><span>${t('Conçu et développé à Metz', 'Designed and built in Metz')}</span></footer>`;
 
   // Affiches des projets (générées une fois les polices prêtes)
   document.fonts.ready.then(() => {
