@@ -244,6 +244,24 @@ export async function createGame({ onExit }) {
     [t('Mélodie retrouvée', 'Melody recovered'), () => (progress.melody ? 1 : 0), 1],
   ];
   const questEl = $('#w-quests');
+  // Panneau pliable sur mobile, l'état est mémorisé
+  const hudToggle = $('#w-hud-toggle');
+  const hudFoldable = matchMedia('(max-width: 640px), (pointer: coarse)');
+  function setHudFolded(folded) {
+    const on = folded && hudFoldable.matches;
+    hudToggle.parentElement.classList.toggle('folded', on);
+    hudToggle.setAttribute('aria-expanded', String(!on));
+  }
+  let hudFolded = false;
+  try { hudFolded = localStorage.getItem('bip-hud-folded') === '1'; } catch {}
+  setHudFolded(hudFolded);
+  hudFoldable.addEventListener('change', () => setHudFolded(hudFolded));
+  hudToggle.addEventListener('click', () => {
+    if (!hudFoldable.matches) return;
+    hudFolded = !hudFolded;
+    setHudFolded(hudFolded);
+    try { localStorage.setItem('bip-hud-folded', hudFolded ? '1' : '0'); } catch {}
+  });
   function refreshHud() {
     let done = 0;
     let total = 0;
