@@ -1,12 +1,18 @@
 import { profile, experiences, otherJobs, education, projects, skillGroups, extras } from './data.js';
 import { coverUrl } from './covers.js';
 import { t, lang, setLang } from './i18n.js';
+import { themeButton } from './theme.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 export function renderClassic(root) {
   const allSkills = skillGroups.flatMap((g) => g.items);
   const marquee = [...allSkills, ...allSkills].map((s) => `<span>${esc(s)}</span>`).join('<i>✦</i>');
+
+  // Filtre des projets : nombre de projets par techno, dans l'ordre du plus au moins utilisé
+  const techCount = new Map();
+  for (const p of projects) for (const s of new Set(p.stack.map(techKey))) techCount.set(s, (techCount.get(s) || 0) + 1);
+  const techs = [...techCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
   root.innerHTML = `
   <nav class="c-nav">
@@ -15,7 +21,8 @@ export function renderClassic(root) {
       <a href="#parcours">${t('Parcours', 'Experience')}</a><a href="#projets">${t('Projets', 'Projects')}</a><a href="#competences">${t('Compétences', 'Skills')}</a><a href="#contact">Contact</a>
     </div>
     <div class="c-nav-cta">
-      <a class="btn small" href="/cv.html" target="_blank">CV</a>
+      <a class="btn small c-nav-cv" href="/cv.html" target="_blank">CV</a>
+      ${themeButton()}
       <button class="btn small c-lang" type="button" aria-label="${t('Passer le site en anglais', 'Switch the site to French')}">${lang === 'fr' ? 'EN' : 'FR'}</button>
       <a class="btn small primary" href="#/monde">${t('Mode aventure', 'Adventure mode')} <span aria-hidden="true">▸</span></a>
     </div>
@@ -52,10 +59,11 @@ export function renderClassic(root) {
 
   <section class="c-section" id="parcours">
     <h2 class="c-label reveal">${t('Expérience', 'Experience')}</h2>
+    ${frise()}
     <ol class="c-rows">
       ${experiences
         .map(
-          (e) => `<li class="reveal">
+          (e, i) => `<li class="reveal" id="xp-${i}" tabindex="-1">
           <span class="c-when">${esc(e.period)}</span>
           <div><h3>${esc(e.role)}</h3><p class="c-where">${[e.company, e.type, e.place].filter(Boolean).map(esc).join(' · ')}</p><p>${esc(e.text)}</p>
           ${e.tags ? `<ul class="chips">${e.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>` : ''}</div></li>`,
@@ -65,7 +73,7 @@ export function renderClassic(root) {
     <details class="c-more reveal">
       <summary>${t(`Avant le développement, ${otherJobs.length} autres expériences`, `Before development, ${otherJobs.length} other jobs`)}</summary>
       <ol class="c-rows compact">
-        ${otherJobs.map((e) => `<li><span class="c-when">${esc(e.period)}</span><div><h3>${esc(e.role)}</h3><p class="c-where">${esc(e.company)}</p>${e.text ? `<p>${esc(e.text)}</p>` : ''}</div></li>`).join('')}
+        ${otherJobs.map((e, i) => `<li id="job-${i}" tabindex="-1"><span class="c-when">${esc(e.period)}</span><div><h3>${esc(e.role)}</h3><p class="c-where">${esc(e.company)}</p>${e.text ? `<p>${esc(e.text)}</p>` : ''}</div></li>`).join('')}
       </ol>
     </details>
   </section>
@@ -73,16 +81,22 @@ export function renderClassic(root) {
   <section class="c-section" id="formation">
     <h2 class="c-label reveal">${t('Formation', 'Education')}</h2>
     <ol class="c-rows">
-      ${education.map((e) => `<li class="reveal"><span class="c-when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><p class="c-where">${esc(e.school)}</p>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div></li>`).join('')}
+      ${education.map((e, i) => `<li class="reveal" id="edu-${i}" tabindex="-1"><span class="c-when">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3><p class="c-where">${esc(e.school)}</p>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div></li>`).join('')}
     </ol>
   </section>
 
   <section class="c-section c-projects" id="projets">
     <h2 class="c-label reveal">${t('Projets', 'Projects')}</h2>
+    <div>
+    <div class="c-filter reveal" role="group" aria-label="${t('Filtrer les projets par technologie', 'Filter projects by technology')}">
+      <button type="button" data-tech="" aria-pressed="true">${t('Tout', 'All')} <span>${projects.length}</span></button>
+      ${techs.map(([name, n]) => `<button type="button" data-tech="${esc(name)}" aria-pressed="false">${esc(name)} <span>${n}</span></button>`).join('')}
+    </div>
+    <p class="c-filter-status" role="status" aria-live="polite"></p>
     <div class="c-grid">
       ${projects
         .map(
-          (p) => `<${p.offline ? 'div' : `a href="${p.url}" target="_blank" rel="noopener"`} class="c-card reveal">
+          (p) => `<${p.offline ? 'div' : `a href="${p.url}" target="_blank" rel="noopener"`} class="c-card reveal" data-tech="${esc(p.stack.map(techKey).join('|'))}">
           <div class="c-cover"><img data-cover="${p.id}" alt="" /></div>
           <div class="c-card-body"><h3>${esc(p.name)} <span>${p.offline ? t('hors ligne', 'offline') : '↗'}</span></h3><p>${esc(p.text)}</p>
           <ul class="chips">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
@@ -90,14 +104,16 @@ export function renderClassic(root) {
         )
         .join('')}
     </div>
+    </div>
   </section>
 
   <section class="c-dark" id="competences">
     <div class="c-section">
       <h2 class="c-label reveal">${t('Compétences', 'Skills')}</h2>
       <div class="c-skills">
-        ${skillGroups.map((g) => `<div class="reveal" style="--c:${g.color}"><h3>${esc(g.name)}</h3><ul>${g.items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}
+        ${skillGroups.map((g) => `<div class="reveal" style="--c:${g.color}"><h3>${esc(g.name)}</h3><ul>${g.items.map((s) => skillItem(s, techCount.get(techKey(s)))).join('')}</ul></div>`).join('')}
       </div>
+      <p class="c-skills-hint reveal">${t('Les technos suivies d’un chiffre mènent aux projets qui les utilisent.', 'Technologies followed by a number lead to the projects that use them.')}</p>
       <div class="c-extras">
         <div class="reveal"><h3>${t('Langues', 'Languages')}</h3><ul>${extras.languages.map((l) => `<li>${esc(l.name)} <span>${esc(l.level)}</span></li>`).join('')}</ul></div>
         <div class="reveal"><h3>${t('Savoir-être', 'Soft skills')}</h3><ul>${extras.soft.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
@@ -131,7 +147,7 @@ export function renderClassic(root) {
     </div>
   </section>
 
-  <footer class="c-footer"><span>Portfolio 2027 · ${esc(profile.name)}</span><span>${t('Conçu et développé à Metz', 'Designed and built in Metz')}</span></footer>`;
+  <footer class="c-footer"><span>Portfolio 2027 · ${esc(profile.name)}</span><a href="#/coulisses">${t('Comment ce site est fait →', 'How this site is built →')}</a><span>${t('Conçu et développé à Metz', 'Designed and built in Metz')}</span></footer>`;
 
   // Affiches des projets (générées une fois les polices prêtes)
   document.fonts.ready.then(() => {
@@ -161,6 +177,8 @@ export function renderClassic(root) {
   };
   root.querySelector('.c-lang').addEventListener('click', () => setLang(lang === 'fr' ? 'en' : 'fr'));
   initMarquee(root.querySelector('.c-marquee'));
+  initFilter(root, schedule);
+  initFrise(root);
   initContactForm(root.querySelector('.c-form'));
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
@@ -173,6 +191,93 @@ export function renderClassic(root) {
     if (!a || a.getAttribute('href').startsWith('#/')) return;
     e.preventDefault();
     root.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+/* Une techno du CV et celle d'un projet peuvent porter deux noms : on les ramène au même. */
+const techKey = (s) => ({ ReactJS: 'React', 'Cloudflare Workers': 'Cloudflare' })[s] || s;
+
+const skillItem = (name, count) =>
+  count
+    ? `<li class="linked"><button type="button" data-tech="${esc(techKey(name))}" aria-label="${esc(name)}, ${count} ${t(count > 1 ? 'projets' : 'projet', count > 1 ? 'projects' : 'project')}">${esc(name)} <span aria-hidden="true">${count}</span></button></li>`
+    : `<li>${esc(name)}</li>`;
+
+/* Filtre des projets par techno, depuis les pastilles au-dessus de la grille ou depuis les compétences. */
+function initFilter(root, onChange) {
+  const buttons = [...root.querySelectorAll('.c-filter button')];
+  const cards = [...root.querySelectorAll('.c-card')];
+  const status = root.querySelector('.c-filter-status');
+  const apply = (tech) => {
+    let n = 0;
+    for (const c of cards) {
+      const ok = !tech || c.dataset.tech.split('|').includes(tech);
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.tech === tech));
+    status.textContent = tech ? t(`${n} ${n > 1 ? 'projets' : 'projet'} avec ${tech}`, `${n} ${n > 1 ? 'projects' : 'project'} using ${tech}`) : '';
+    onChange();
+  };
+  root.querySelector('.c-filter').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) apply(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.tech);
+  });
+  root.querySelector('.c-skills').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-tech]');
+    if (!b) return;
+    apply(b.dataset.tech);
+    root.querySelector('#projets').scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+/* Frise du parcours. Chaque période est un bouton qui mène à la ligne détaillée plus bas. */
+const Y0 = 2019;
+const Y1 = 2027.75;
+const pct = (v) => ((Math.min(Y1, Math.max(Y0, v)) - Y0) / (Y1 - Y0)) * 100;
+
+function frise() {
+  const d = new Date();
+  const now = d.getFullYear() + d.getMonth() / 12;
+  const bar = (target, label, tag, [from, to]) => {
+    const left = pct(from);
+    const width = pct(to ?? now) - left;
+    return `<button type="button" class="c-bar${to === null ? ' current' : ''}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%" data-target="${target}" title="${esc(label)}" aria-label="${esc(label)}">${width > 4.5 ? `<span>${esc(tag)}</span>` : ''}</button>`;
+  };
+  const lane = (name, color, items) => `<div class="c-frise-lane" style="--c:${color}"><span class="c-frise-name">${esc(name)}</span><div class="c-frise-track">${items.join('')}</div></div>`;
+  const years = [];
+  for (let y = Y0; y < Y1; y++) years.push(`<span style="left:${pct(y).toFixed(2)}%">${y}</span>`);
+  return `<div class="c-frise reveal">
+      <div class="c-frise-scroll" tabindex="0" role="group" aria-label="${t('Frise du parcours de 2019 à 2027', 'Career timeline from 2019 to 2027')}"><div class="c-frise-inner">
+        <div class="c-frise-grid" aria-hidden="true">${years.join('')}<i style="left:${pct(now).toFixed(2)}%"><b>${t('Aujourd’hui', 'Today')}</b></i></div>
+        ${lane(t('Développement', 'Development'), 'var(--coral)', experiences.map((e, i) => bar(`xp-${i}`, `${e.role}, ${e.company}, ${e.period}`, e.tag, e.span)))}
+        ${lane(t('Formation', 'Education'), 'var(--teal)', education.map((e, i) => bar(`edu-${i}`, `${e.title}, ${e.school}, ${e.period}`, e.tag, e.span)))}
+        ${lane(t('Autres emplois', 'Other jobs'), 'var(--sun)', otherJobs.flatMap((e, i) => [e.span, e.span2].filter(Boolean).map((sp) => bar(`job-${i}`, `${e.role}, ${e.company}, ${e.period}`, e.tag, sp))))}
+      </div></div>
+      <p class="c-frise-hint">${t('Cliquez une période pour aller à son détail.', 'Click a period to jump to its details.')}</p>
+    </div>`;
+}
+
+function initFrise(root) {
+  // Sur petit écran la frise défile : on l'ouvre sur les années récentes
+  const scroller = root.querySelector('.c-frise-scroll');
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    scroller.scrollLeft = scroller.scrollWidth;
+    seen.disconnect();
+  });
+  seen.observe(scroller);
+  root.querySelector('.c-frise').addEventListener('click', (e) => {
+    const b = e.target.closest('.c-bar');
+    const row = b && root.querySelector(`#${b.dataset.target}`);
+    if (!row) return;
+    const box = row.closest('details');
+    if (box) box.open = true;
+    row.classList.add('in');
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    row.focus({ preventScroll: true });
+    row.classList.remove('flash');
+    void row.offsetWidth;
+    row.classList.add('flash');
   });
 }
 

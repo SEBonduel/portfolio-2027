@@ -22,11 +22,14 @@ export const profile = {
   ],
 };
 
+// span = [début, fin] en années décimales pour la frise (fin null = aujourd’hui). Les périodes données à l’année près sont tracées d’année pleine à année pleine.
 export const experiences = [
   {
     period: t('Sept. 2025 → Aujourd’hui', 'Sept. 2025 → Present'),
     role: t('Développeur Web Full-Stack', 'Full-Stack Web Developer'),
     company: 'All in Box',
+    span: [2025.67, null],
+    tag: 'All in Box',
     type: '',
     place: t('Woippy (57) · Hybride', 'Woippy (57) · Hybrid'),
     text: t('Développement de la plateforme All in Box, un CRM marketing tout-en-un qui aide les commerces de proximité à communiquer avec leurs clients et à les fidéliser.', 'Building the All in Box platform, an all-in-one marketing CRM that helps local shops talk to their customers and keep them coming back.'),
@@ -35,6 +38,8 @@ export const experiences = [
     period: t('Mai 2025 → Sept. 2025', 'May 2025 → Sept. 2025'),
     role: t('Développeur Web Full-Stack', 'Full-Stack Web Developer'),
     company: 'PMB Software',
+    span: [2025.33, 2025.67],
+    tag: 'PMB',
     type: t('CDI', 'Permanent contract'),
     place: 'Maxéville (54)',
     text: t('Développement et maintenance d’applications web au sein de l’équipe technique.', 'Development and maintenance of web applications within the technical team.'),
@@ -43,6 +48,8 @@ export const experiences = [
     period: t('Avr. 2023 → Août 2023', 'Apr. 2023 → Aug. 2023'),
     role: t('Stagiaire en développement web', 'Web Development Intern'),
     company: 'ENSGSI · Laboratoire ERPI',
+    span: [2023.25, 2023.67],
+    tag: 'ERPI',
     type: t('Stage', 'Internship'),
     place: 'Nancy (54)',
     text: t('Conception et développement de ConsensUs, une application d’aide à la décision multi-acteurs qui soutient la recherche de consensus dans les projets d’innovation. Utilisée aujourd’hui à des fins d’enseignement.', 'Design and development of ConsensUs, a multi-stakeholder decision support app that helps innovation projects reach consensus. Now used for teaching.'),
@@ -51,17 +58,17 @@ export const experiences = [
 ];
 
 export const otherJobs = [
-  { period: '2024 → 2025', role: t('Responsable Lasermaxx', 'Lasermaxx Manager'), company: 'Cosmic Park 54', text: t('Réparation et maintenance du matériel de laser game.', 'Repair and maintenance of laser tag equipment.') },
-  { period: '2021 → 2024', role: t('Équipier polyvalent', 'Crew Member'), company: 'Burger King · KFC', text: t('Travail en équipe, rythme soutenu, relation client.', 'Teamwork, fast pace, customer service.') },
-  { period: t('Étés 2019 · 2020', 'Summers 2019 · 2020'), role: t('Hôte de caisse, chargé des stocks', 'Cashier, stock handler'), company: 'E.Leclerc', text: '' },
+  { period: '2024 → 2025', role: t('Responsable Lasermaxx', 'Lasermaxx Manager'), company: 'Cosmic Park 54', span: [2024, 2025], tag: 'Cosmic Park', text: t('Réparation et maintenance du matériel de laser game.', 'Repair and maintenance of laser tag equipment.') },
+  { period: '2021 → 2024', role: t('Équipier polyvalent', 'Crew Member'), company: 'Burger King · KFC', span: [2021, 2024], tag: 'Burger King · KFC', text: t('Travail en équipe, rythme soutenu, relation client.', 'Teamwork, fast pace, customer service.') },
+  { period: t('Étés 2019 · 2020', 'Summers 2019 · 2020'), role: t('Hôte de caisse, chargé des stocks', 'Cashier, stock handler'), company: 'E.Leclerc', span: [2019.5, 2019.67], span2: [2020.5, 2020.67], tag: 'Leclerc', text: '' },
 ];
 
 export const education = [
-  { period: '2025 → 2027', title: t('Expert en systèmes d’information', 'Information Systems Expert'), school: 'Mewo, Metz', note: '' },
-  { period: '2022 → 2023', title: t('Licence pro CIASIE', 'Vocational bachelor’s, CIASIE'), school: 'IUT Nancy-Charlemagne', note: t('Conception-Intégration d’Applications et Services Web pour l’Entreprise · Mention Assez Bien', 'Design and integration of web applications and services for business · With honours') },
-  { period: '2020 → 2022', title: 'BTS SNIR', school: 'Lycée Charles de Foucauld, Nancy', note: t('Systèmes numériques, option informatique et réseaux', 'Two-year technical degree in digital systems, IT and networks option') },
-  { period: '2019 → 2020', title: t('Licence 1 Mathématiques-Informatique', 'First year of a BSc in Maths and Computer Science'), school: 'Université de Lorraine, Nancy', note: '' },
-  { period: '2019', title: t('Baccalauréat scientifique', 'Science baccalaureate'), school: 'Lycée Jean Lurçat, Bruyères', note: '' },
+  { period: '2025 → 2027', title: t('Expert en systèmes d’information', 'Information Systems Expert'), school: 'Mewo, Metz', span: [2025.67, 2027.5], tag: 'Mewo', note: '' },
+  { period: '2022 → 2023', title: t('Licence pro CIASIE', 'Vocational bachelor’s, CIASIE'), school: 'IUT Nancy-Charlemagne', span: [2022.67, 2023.5], tag: t('Licence pro', 'Bachelor’s'), note: t('Conception-Intégration d’Applications et Services Web pour l’Entreprise · Mention Assez Bien', 'Design and integration of web applications and services for business · With honours') },
+  { period: '2020 → 2022', title: 'BTS SNIR', school: 'Lycée Charles de Foucauld, Nancy', span: [2020.67, 2022.5], tag: 'BTS SNIR', note: t('Systèmes numériques, option informatique et réseaux', 'Two-year technical degree in digital systems, IT and networks option') },
+  { period: '2019 → 2020', title: t('Licence 1 Mathématiques-Informatique', 'First year of a BSc in Maths and Computer Science'), school: 'Université de Lorraine, Nancy', span: [2019.67, 2020.5], tag: 'L1', note: '' },
+  { period: '2019', title: t('Baccalauréat scientifique', 'Science baccalaureate'), school: 'Lycée Jean Lurçat, Bruyères', span: [2019.42, 2019.5], tag: 'Bac', note: '' },
 ];
 
 // offline: true → le site ne répondait plus le 15/12/2026 ; retire la ligne quand il est de retour.

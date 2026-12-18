@@ -25,6 +25,7 @@
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -67,6 +68,9 @@
 
     <!-- ============ Version classique (remplie par classic.js) ============ -->
     <main id="classic" class="view" hidden></main>
+
+    <!-- ============ Coulisses (rendu par making.js) ============ -->
+    <main id="making" class="view" hidden></main>
 
     <!-- ============ Monde 3D ============ -->
     <section id="world" class="view" hidden>

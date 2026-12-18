@@ -4,6 +4,8 @@ import '@fontsource/jetbrains-mono/500.css';
 import './styles.css';
 import { renderClassic } from './classic.js';
 import { createLanding } from './landing.js';
+import { renderMaking } from './making.js';
+import { initTheme } from './theme.js';
 import { t, lang, setLang, applyStaticI18n } from './i18n.js';
 
 applyStaticI18n();
@@ -14,11 +16,14 @@ const views = {
   landing: document.querySelector('#landing'),
   classic: document.querySelector('#classic'),
   world: document.querySelector('#world'),
+  making: document.querySelector('#making'),
 };
 const wipe = document.querySelector('#wipe');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 renderClassic(views.classic);
+renderMaking(views.making);
+initTheme();
 const landing = createLanding();
 
 let game = null;
@@ -28,6 +33,7 @@ let current = null;
 function modeFromHash() {
   if (location.hash.startsWith('#/monde')) return 'world';
   if (location.hash.startsWith('#/classique')) return 'classic';
+  if (location.hash.startsWith('#/coulisses')) return 'making';
   return 'landing';
 }
 
