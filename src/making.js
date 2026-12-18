@@ -47,6 +47,7 @@ export function renderMaking(root) {
   </nav>
 
   <header class="m-hero">
+    <a class="c-pill m-back" href="#/classique"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 10v9h11v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('Retour au portfolio', 'Back to the portfolio')}</a>
     <p class="eyebrow">${t('Coulisses', 'Behind the scenes')}</p>
     <h1>${t('Comment ce site est fait<i>.</i>', 'How this site is built<i>.</i>')}</h1>
     <p class="c-role">${t('Les choix techniques derrière ce portfolio, et les raisons de chacun.', 'The technical choices behind this portfolio, and the reasons for each.')}</p>

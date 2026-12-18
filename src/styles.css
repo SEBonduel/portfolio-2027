@@ -477,3 +477,4 @@ html.theme-ease :is(#classic, #making), html.theme-ease :is(#classic, #making) *
 .c-pill svg { color: var(--coral); flex: none; }
 .c-pill:hover { transform: translateY(-2px); border-color: var(--ink); box-shadow: 0 4px 0 -1px var(--ink); }
 @media (max-width: 640px) { .c-footer { flex-direction: column; text-align: center; gap: 12px; } }
+.m-back { display: flex; width: fit-content; font-family: var(--mono); font-size: 0.74rem; margin-bottom: clamp(22px, 4vh, 40px); }
