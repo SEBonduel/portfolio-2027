@@ -6,7 +6,14 @@ import { themeButton } from './theme.js';
 const repo = 'https://github.com/SEBonduel/portfolio-2027';
 
 // Scores Lighthouse mesurés sur le site en ligne (null tant qu'aucune mesure n'a été faite).
-const audit = null;
+const audit = {
+  scores: [
+    ['99', t('performance sur ordinateur', 'performance on desktop')],
+    ['100', t('accessibilité', 'accessibility')],
+    ['100', t('référencement', 'SEO')],
+  ],
+  note: t('Scores sur 100, mesurés avec Lighthouse le 18 décembre 2026 sur la version classique. Sur mobile simulé, la performance varie de 69 à 88 selon les mesures.', 'Scores out of 100, measured with Lighthouse on 18 December 2026 on the classic version. On simulated mobile, performance ranges from 69 to 88 depending on the run.'),
+};
 
 const choices = [
   [t('Pas de framework', 'No framework'), t('Le site est écrit en JavaScript natif, assemblé par Vite. Trois vues et un routeur de quelques lignes ne justifiaient pas d’embarquer React ou Vue.', 'The site is written in plain JavaScript and bundled with Vite. Three views and a router of a few lines did not justify shipping React or Vue.'), ['JavaScript', 'Vite']],
