@@ -468,3 +468,8 @@ kbd { font-family: var(--mono); font-size: 0.78rem; background: var(--paper); co
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Bascule clair / sombre en fondu */
+html.theme-fade::view-transition-old(root), html.theme-fade::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: ease; }
+html.theme-ease :is(#classic, #making), html.theme-ease :is(#classic, #making) * { transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease !important; }
+@media (prefers-reduced-motion: reduce) { html.theme-ease :is(#classic, #making) * { transition: none !important; } }

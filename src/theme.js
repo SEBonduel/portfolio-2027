@@ -21,9 +21,21 @@ export function initTheme() {
   sync();
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.c-theme')) return;
-    if (isDark()) delete root.dataset.theme;
-    else root.dataset.theme = 'dark';
-    try { localStorage.setItem('theme', isDark() ? 'dark' : 'light'); } catch {}
-    sync();
+    const apply = () => {
+      if (isDark()) delete root.dataset.theme;
+      else root.dataset.theme = 'dark';
+      try { localStorage.setItem('theme', isDark() ? 'dark' : 'light'); } catch {}
+      sync();
+    };
+    // Fondu entre les deux thèmes, sauf si le visiteur préfère moins d'animations
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('theme-fade');
+      document.startViewTransition(apply).finished.catch(() => {}).finally(() => { if (!document.activeViewTransition) root.classList.remove('theme-fade'); });
+    } else {
+      // Navigateurs sans cette API : transition des couleurs le temps de la bascule
+      root.classList.add('theme-ease');
+      apply();
+      setTimeout(() => root.classList.remove('theme-ease'), 450);
+    }
   });
 }
