@@ -38,7 +38,8 @@ a { color: inherit; text-decoration: none; }
 .cv-contact svg { width: 3.3mm; height: 3.3mm; color: var(--coral); }
 .cv-tags { display: flex; flex-wrap: wrap; gap: 1.1mm; }
 .cv-tags li { font-size: 7.2pt; font-weight: 500; padding: 0.35mm 2mm; border-radius: 99px; border: 0.25mm solid rgba(255, 248, 236, 0.32); }
-.cv-list li { display: flex; justify-content: space-between; padding: 0.5mm 0; }
+.cv-list { display: flex; justify-content: space-between; gap: 2mm; }
+.cv-list li { display: flex; flex-direction: column; line-height: 1.25; }
 .cv-list span { font-family: var(--mono); font-size: 6.6pt; opacity: 0.6; }
 .cv-small { font-size: 7.2pt; opacity: 0.65 !important; margin-top: 1.4mm; }
 
