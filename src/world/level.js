@@ -367,7 +367,7 @@ export function buildLevel(scene) {
   const all = skillGroups.flatMap((g) => g.items.map((name) => ({ name, group: g.name, color: g.color })));
   const pick = (names) => names.map((n) => all.splice(all.findIndex((s) => s.name === n), 1)[0]);
   const onSlabs = pick(['GitHub / GitLab', 'PHP', 'ReactJS', 'JavaScript', 'Three.js']);
-  const onBridge = pick(['HTML', 'CSS', 'VS Code']);
+  const onBridge = pick(['HTML', 'CSS', 'VS Code / PhpStorm']);
   const center = all.splice(0, 3);
   const chipGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.14, 6);
   const chips = [];
