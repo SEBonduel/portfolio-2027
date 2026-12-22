@@ -89,9 +89,9 @@ export const projects = [
 
 export const skillGroups = [
   { id: 'front', name: 'Front-end', color: '#ff7a59', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'ReactJS', 'Next.js', 'VueJS', 'TailwindCSS', 'Bootstrap', 'SASS', 'Leaflet', 'Three.js'] },
-  { id: 'back', name: 'Back-end', color: '#4fd1c5', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'PostgreSQL', 'SQL Server', 'MongoDB', 'Elasticsearch', 'Java', 'C#'] },
+  { id: 'back', name: 'Back-end', color: '#4fd1c5', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'PostgreSQL', 'SQL Server', 'MongoDB', 'Elasticsearch', 'Data warehouse', 'Data mining / Big data', 'Java', 'C#', 'Entity Framework'] },
   { id: 'mobile', name: 'Mobile', color: '#c084fc', items: ['Flutter', 'WebView'] },
-  { id: 'tools', name: t('Outils & méthodes', 'Tools & methods'), color: '#ffd23f', items: ['Docker', 'CI/CD', 'Cloudflare Workers', 'GitHub / GitLab', 'VS Code / PhpStorm', 'Figma', 'WordPress', 'Scrum', 'ITIL', t('Sécurité web', 'Web security')] },
+  { id: 'tools', name: t('Outils & méthodes', 'Tools & methods'), color: '#ffd23f', items: ['Docker', 'CI/CD', 'Cloudflare Workers', 'GitHub / GitLab', 'VS Code / PhpStorm', 'Figma', 'WordPress', 'Odoo', 'Scrum', 'ITIL', t('Sécurité web', 'Web security')] },
 ];
 
 export const extras = {
