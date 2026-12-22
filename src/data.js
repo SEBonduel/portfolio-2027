@@ -101,7 +101,7 @@ export const extras = {
     { name: t('Allemand', 'German'), level: 'A2' },
   ],
   soft: [t('Autonomie', 'Independence'), t('Rigueur', 'Rigour'), t('Travail en équipe', 'Teamwork'), 'Communication', t('Adaptabilité', 'Adaptability')],
-  hobbies: [t('Guitare', 'Guitar'), t('Photographie', 'Photography'), t('Course à pied', 'Running'), t('Production vidéo', 'Video production')],
+  hobbies: [t('Guitare', 'Guitar'), t('Photographie', 'Photography'), t('Course à pied', 'Running'), t('Production vidéo', 'Video production'), t('Impression et dessin 3D', '3D printing and design')],
   mobility: t('Permis B · Véhicule personnel', 'Driving licence · Own vehicle'),
 };
 
